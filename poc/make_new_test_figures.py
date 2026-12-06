@@ -6,7 +6,6 @@ Writes PNGs to poc/figures/ and paper/figures/.
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -261,19 +260,9 @@ def fig_sota_winloss_board() -> None:
     _save(fig, "fig_sota_winloss_board.png")
 
 
-def sync_existing_compare() -> None:
-    for name in (
-        "fig_compare_network.png",
-        "fig_compare_hindcast.png",
-        "fig_compare_cost.png",
-        "fig_compare_winloss.png",
-    ):
-        src = FIG / name
-        if src.exists():
-            shutil.copy2(src, PAPER_FIG / name)
-
-
 def main() -> None:
+    # Manuscript appendix / SOTA charts (also under paper/figures via build_paper sync).
+    # compare_* boards stay in poc/figures only (artefacts, not in macrotype.tex).
     fig_noapprox_paths()
     fig_noapprox_duty()
     fig_lift_tau_star()
@@ -283,7 +272,6 @@ def main() -> None:
     fig_sota_network()
     fig_sota_hindcast()
     fig_sota_winloss_board()
-    sync_existing_compare()
     print("Wrote new test figures to", FIG, "and", PAPER_FIG)
 
 

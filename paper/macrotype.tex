@@ -648,7 +648,12 @@ rupture.
 \appendix
 \section{Reproduction}
 \label{app:repro}
-Frozen spine build (figures + PDF):
+Code and frozen artefacts:
+\url{https://github.com/RickFt/macrotype}
+(MIT for code; this manuscript remains the author's preprint).
+
+Frozen spine build (figures + PDF; keeps \path{paper/figures/} aligned with
+this \texttt{.tex}):
 \begin{verbatim}
 python poc/build_paper.py
 python -m pytest tests/ -q
@@ -661,7 +666,7 @@ python levelup_top_tier.py --fast
 python make_new_test_figures.py
 python local_mit_battery.py
 \end{verbatim}
-Spine artefacts: \path{RESULTS_EXPERT_SOLIDITY.json},
+Spine artefacts under \path{poc/}: \path{RESULTS_EXPERT_SOLIDITY.json},
 \path{RESULTS_COMPARE_SOTA.json},
 \path{RESULTS_LIFT_NO_APPROX.json},
 \path{RESULTS_LOCAL_MIT.json}.
@@ -788,7 +793,7 @@ No-approx lifts: \texttt{reference}, \texttt{no\_approx},
 \section{Test map (sufficiency vs SOTA norms)}
 \label{app:tests}
 \noindent Full suite at draft freeze: \texttt{pytest tests/} $\to$
-\textbf{107 passed}.
+\textbf{111 passed}.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Type laws / replay bit-exact: \path{tests/test_type_laws.py},
         \path{tests/test_checkpoint.py}.

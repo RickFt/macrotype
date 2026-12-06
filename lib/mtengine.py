@@ -1,33 +1,25 @@
-"""mtengine — le moteur Macro-Type generique.
+"""mtengine — Macro-Type engine (generic router).
 
-Semantique (docs/02_LE_TYPE.md) : la valeur est LA BASE ENTIERE, representee
-intensionnellement (source + noyau + graine + horloge t). Zero perte, memoire
-invariante. Les vues macro sont des observables ; chaque vue peut etre liee a
-un operateur macro (analytique ou appris). Le ROUTEUR choisit, requete par
-requete, le chemin d'evaluation le moins cher autorise :
+Semantics (see paper/macrotype.tex): the value is the whole typed population,
+represented intensionally as source + kernel + seed + clock t. Macro views are
+observables; each may bind a macro operator (analytic or learned). The router
+picks, per query, the cheapest authorized evaluation path:
 
-    chemin "view"        : rollout de l'operateur macro, O(dim(V) * t),
-                           independant de N — autorise seulement si le
-                           JUGEMENT DE COMMUTATION (backtest a petit N) passe ;
-    chemin "view" (enrichi) : si le MF / operateur lie est refuse, option
-                           d'apprendre une fermeture (LearnedOperator) sur les
-                           sondes et de re-tester le jugement — toujours sans
-                           chiffre soft : soit ca passe, soit materialize ;
-    chemin "materialize" : replay exact du lignage, O(N * t), toujours
-                           disponible, bit-a-bit reproductible (reprise
-                           O(N*Delta) si keep_checkpoint=True).
+    path "view"           : macro-operator rollout, O(dim(V)*t), independent of N
+                            — only if the commutation gate (small-N probes) passes;
+    path "view" (enriched): if the bound MF/operator is refused, optionally learn
+                            a closure on probes and re-test — never a soft number:
+                            either authorized or materialize;
+    path "materialize"    : exact lineage replay, O(N*t), always available,
+                            bit-exact (resume O(N*Delta) with keep_checkpoint=True).
 
-Chaque reponse porte un CERTIFICAT : chemin choisi, borne d'erreur, verdict du
-detecteur, temps mesure et cout en dollars (modele de cout configurable).
-C'est le contrat d'auditabilite qui n'existe dans aucun moteur actuel : Spark
-materialise sans certifier, Feldera incremente sans notion de vue approchee,
-AgentTorch simule sans algebre de routage.
+Every answer carries a certificate: path, error bound, detector verdict, wall
+time, and optional USD cost model.
 
-Hypothese documentee du detecteur : le noyau doit etre constructible sur une
-sous-population (kernel.init(sous-source)) — la sonde a petit N est un modele
-reduit de la meme dynamique (finite-size scaling standard).
+Detector hypothesis: the kernel must be constructible on a sub-population
+(kernel.init(sub-source)); the small-N probe is a reduced model of the same
+dynamics (standard finite-size scaling).
 """
-
 from __future__ import annotations
 
 import math
