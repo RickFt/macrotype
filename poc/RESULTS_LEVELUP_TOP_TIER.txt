@@ -1,0 +1,6 @@
+RESULTS_LEVELUP_TOP_TIER
+
+Hindcast cases: 8  MT win_rate=0.12 (1 wins)
+Network grid cells: 7  FA_plain=0  enriched=2  refuse=1
+
+Open: Amazon Chronos-Bolt weight bake-off (ETS/ARIMA proxy shipped); AgentTorch LLM-agent city bake-off (different object); native DBSP delta algebra (refresh is source-level IVM-lite)

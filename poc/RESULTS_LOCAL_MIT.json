@@ -1,0 +1,57 @@
+{
+  "expert_summary": {
+    "fa_tau3": 0,
+    "enrich_err": 0.005541510588674692,
+    "mf_err": 0.13353521596719164,
+    "speedup_1e5": 130.31027529059529
+  },
+  "rel_f1_live": {
+    "n_drivers": 857,
+    "n_years": 74,
+    "val_resid": 0.07520765291393398,
+    "val_persist": 0.07420162617016252,
+    "gate_refuses": true,
+    "service_mae_op": 0.08887362322953948,
+    "service_mae_persist": 0.060248171045272504,
+    "refuse_justified_on_service": true,
+    "pass": true
+  },
+  "cuda_iso": {
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "rows": [
+      {
+        "N": 1000000,
+        "numpy_s": 1.6188784000041778,
+        "cuda_s": 0.02521300000080373,
+        "e_numpy": 0.893523,
+        "e_cuda": 0.8935520052909851,
+        "abs_diff": 2.9005290985151255e-05,
+        "cuda_usd": 7.00361111133437e-06
+      },
+      {
+        "N": 10000000,
+        "numpy_s": 15.744888299996092,
+        "cuda_s": 0.38220519999595126,
+        "e_numpy": 0.8932928,
+        "e_cuda": 0.893136203289032,
+        "abs_diff": 0.00015659671096801553,
+        "cuda_usd": 0.00010616811110998646
+      }
+    ],
+    "view_seconds": 1.6199999663513154e-05,
+    "view_us": 16.199999663513154,
+    "calibration": {
+      "S": 200,
+      "E": 10,
+      "N": 10000000,
+      "micro_gpu_min": 12.740173333198376,
+      "micro_gpu_usd": 0.21233622221997292,
+      "view_seconds": 0.16099839995149523,
+      "view_usd": 7.60270221993172e-06,
+      "cost_ratio": 27929.04628873915
+    },
+    "pass_coherence": true
+  },
+  "all_pass": true,
+  "elapsed_seconds": 36.91906213760376
+}

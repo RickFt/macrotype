@@ -1,0 +1,207 @@
+{
+  "T1_gate_summary": {
+    "threshold": 3.0,
+    "coverage_accept": 0.6,
+    "risk_among_accepts": 0.0,
+    "false_accept_rate": 0.0,
+    "true_accept": 6,
+    "false_accept": 0,
+    "true_refuse": 2,
+    "false_refuse": 2
+  },
+  "T1_gate_curve": [
+    {
+      "threshold": 1.0,
+      "coverage_accept": 0.3,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 3,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 5
+    },
+    {
+      "threshold": 1.5,
+      "coverage_accept": 0.4,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 4,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 4
+    },
+    {
+      "threshold": 2.0,
+      "coverage_accept": 0.6,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 6,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 2
+    },
+    {
+      "threshold": 3.0,
+      "coverage_accept": 0.6,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 6,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 2
+    },
+    {
+      "threshold": 4.0,
+      "coverage_accept": 0.7,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 7,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 1
+    },
+    {
+      "threshold": 5.0,
+      "coverage_accept": 0.7,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 7,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 1
+    },
+    {
+      "threshold": 8.0,
+      "coverage_accept": 0.8,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 8,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 0
+    },
+    {
+      "threshold": 12.0,
+      "coverage_accept": 0.9,
+      "risk_among_accepts": 0.1111111111111111,
+      "false_accept_rate": 0.1,
+      "true_accept": 8,
+      "false_accept": 1,
+      "true_refuse": 1,
+      "false_refuse": 0
+    },
+    {
+      "threshold": 20.0,
+      "coverage_accept": 0.9,
+      "risk_among_accepts": 0.1111111111111111,
+      "false_accept_rate": 0.1,
+      "true_accept": 8,
+      "false_accept": 1,
+      "true_refuse": 1,
+      "false_refuse": 0
+    }
+  ],
+  "T1_n_false_accept_thr3": 0,
+  "T2_phase_b_baselines": {
+    "topology": "ring",
+    "beta": 1.0,
+    "err_mf_always": 0.13140438263385834,
+    "err_gated": 0.003863458679684184,
+    "err_reduced_N": 0.009264999999999968,
+    "noise_max": 0.005479968066600414,
+    "gated_path": "view_enriched",
+    "detector_ratio": 37.75542308908391,
+    "mf_over_noise": 23.979041672660173,
+    "gated_over_noise": 0.7050148162781069,
+    "reduced_over_noise": 1.690703282829102,
+    "gated_beats_mf": true,
+    "gated_beats_reduced": true
+  },
+  "T3_futures_kendall": {
+    "taus": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mean_tau": 1.0,
+    "std_tau": 0.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "all_perfect": true
+  },
+  "T4_hindcast_baselines": {
+    "cases": [
+      {
+        "country": "FR",
+        "cut": 2014,
+        "horizon": 5,
+        "crps_operator": 0.004951596985882676,
+        "crps_ar1": 0.005937378997581754,
+        "crps_persistence": 0.008547999999999997,
+        "operator_beats_ar1": true,
+        "operator_beats_pers": true
+      },
+      {
+        "country": "US",
+        "cut": 2014,
+        "horizon": 5,
+        "crps_operator": 0.005555357766188477,
+        "crps_ar1": 0.010284384967302407,
+        "crps_persistence": 0.017542,
+        "operator_beats_ar1": true,
+        "operator_beats_pers": true
+      },
+      {
+        "country": "FR",
+        "cut": 2019,
+        "horizon": 5,
+        "crps_operator": 0.010847635236345975,
+        "crps_ar1": 0.007843400267784304,
+        "crps_persistence": 0.008313999999999985,
+        "operator_beats_ar1": false,
+        "operator_beats_pers": false
+      },
+      {
+        "country": "US",
+        "cut": 2019,
+        "horizon": 5,
+        "crps_operator": 0.013476305705186686,
+        "crps_ar1": 0.01170716119485651,
+        "crps_persistence": 0.012938000000000005,
+        "operator_beats_ar1": false,
+        "operator_beats_pers": false
+      }
+    ]
+  },
+  "T5_icu_paper_keys": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7_certificates",
+    "config",
+    "elapsed_seconds",
+    "hypotheses",
+    "protocol"
+  ],
+  "T6_leo_keys": [
+    "L1_dojo_local_probe",
+    "L2_bodhi_admit_doubt",
+    "L3_bodhi_surge_rupture",
+    "L4_dojo_adversarial_ranking",
+    "L5_bodhi_refuse_empty",
+    "all_pass",
+    "audience",
+    "board",
+    "config",
+    "data_now",
+    "elapsed_seconds"
+  ]
+}

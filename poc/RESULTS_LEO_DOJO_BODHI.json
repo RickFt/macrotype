@@ -1,0 +1,161 @@
+{
+  "audience": "Leo Anthony Celi / MIT Critical Data (DOJO + BODHI only)",
+  "data_now": "synthetic ICU ward stress cohort (not care-generated; gate grammar transferable)",
+  "config": {
+    "n_truth": 100000,
+    "n_train": 20000,
+    "n_probe": 20000,
+    "truth_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+    ],
+    "train_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "n_probe_seeds": 5,
+    "t_steps": 40,
+    "betas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "futures": 2000
+  },
+  "L1_dojo_local_probe": {
+    "rows": [
+      {
+        "cell": "hard",
+        "topology": "ring",
+        "beta": 1.0,
+        "policy": "P0",
+        "local_detector_ok": false,
+        "local_ratio": 35.14253144118691,
+        "full_mf_err": 0.12707886018777015,
+        "full_noise": 0.003179553428763081,
+        "full_mf_broken": true,
+        "probe_agrees_with_full_truth": true,
+        "n_probe": 20000,
+        "n_truth": 100000,
+        "data_shipped_for_gate": 100000
+      },
+      {
+        "cell": "easy",
+        "topology": "random",
+        "beta": 0.0,
+        "policy": "P_early",
+        "local_detector_ok": true,
+        "local_ratio": 1.4926706878288512,
+        "full_mf_err": 0.0009834650217864782,
+        "full_noise": 0.0016939382131750012,
+        "full_mf_broken": false,
+        "probe_agrees_with_full_truth": true,
+        "n_probe": 20000,
+        "n_truth": 100000,
+        "data_shipped_for_gate": 100000
+      }
+    ],
+    "pass": true,
+    "leo_point": "Local probe catches the lying aggregate without shipping the full cohort."
+  },
+  "L2_bodhi_admit_doubt": {
+    "pass": true,
+    "soft_mf_final": 0.666690919873518,
+    "truth_final": 0.579725,
+    "soft_optimism": 0.08696591987351798,
+    "detector_ok": false,
+    "detector_ratio": 35.14253144118691,
+    "served_path": "view_enriched",
+    "served_value": 0.5814538705234095,
+    "served_abs_err": 0.0017288705234094204,
+    "soft_abs_err": 0.08696591987351798,
+    "leo_point": "Committee-style soft MF is optimistically wrong; system refuses it and serves enrich/materialize instead of a confidence gloss."
+  },
+  "L3_bodhi_surge_rupture": {
+    "pass": true,
+    "coverage_p10_p90": 0.0,
+    "crps": 0.5043990432150356,
+    "crps_persistence": 0.12980838235294112,
+    "path": "view_with_rupture_alert",
+    "leo_point": "Pre-surge forecast may look certifiable in validation; post-surge the system raises a rupture alert instead of fake coverage."
+  },
+  "L4_dojo_adversarial_ranking": {
+    "pass": true,
+    "micro_rank": [
+      "P_staff",
+      "P_early",
+      "P_late",
+      "P0"
+    ],
+    "soft_rank": [
+      "P_staff",
+      "P_early",
+      "P_late",
+      "P0"
+    ],
+    "certified_rank": [
+      "P_staff",
+      "P_early",
+      "P_late",
+      "P0"
+    ],
+    "paths": {
+      "P0": "view_enriched",
+      "P_late": "view_enriched",
+      "P_early": "view_enriched",
+      "P_staff": "view"
+    },
+    "soft_optimism": {
+      "P0": 0.055398981522009616,
+      "P_late": 0.009455702266482069,
+      "P_early": 0.002688222151593589,
+      "P_staff": 0.0013262898374686305
+    },
+    "micro": {
+      "P0": 0.7057279999999999,
+      "P_late": 0.821737,
+      "P_early": 0.897016,
+      "P_staff": 0.9053599999999999
+    },
+    "soft": {
+      "P0": 0.7611269815220095,
+      "P_late": 0.8311927022664821,
+      "P_early": 0.8997042221515936,
+      "P_staff": 0.9066862898374686
+    },
+    "certified": {
+      "P0": 0.7051085666700975,
+      "P_late": 0.8202591495825734,
+      "P_early": 0.8961622519286672,
+      "P_staff": 0.9066862898374686
+    },
+    "leo_point": "Under pressure for a fast MF protocol ranking, uncertified shortcuts are blocked; certified paths recover the micro ranking while soft MF paints untreated care too rosy."
+  },
+  "L5_bodhi_refuse_empty": {
+    "pass": true,
+    "path": "refused_baseline",
+    "leo_point": "A constant \u2018everything fine\u2019 operator loses to persistence and is refused \u2014 no empty certificate."
+  },
+  "board": {
+    "L1_dojo_local_probe": true,
+    "L2_bodhi_admit_doubt": true,
+    "L3_bodhi_surge_rupture": true,
+    "L4_dojo_adversarial_ranking": true,
+    "L5_bodhi_refuse_empty": true
+  },
+  "all_pass": true,
+  "elapsed_seconds": 13.908292531967163
+}

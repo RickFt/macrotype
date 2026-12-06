@@ -1,0 +1,30 @@
+RESULTS_CHALLENGE_LIFTS
+
+Method preserved: intensional DB_t, commutation gate, refuse/enrich/materialize, path certificate
+
+Challenge → lift:
+  C1_empirical_gate: tau_star under FA budget
+  C2_probe_vs_N: probe ladder stability
+  C3_tau_conventional: tau_star under declared alpha
+  C4_expectation_only: pathwise P95 guard in engine
+  C5_enrich_heuristic: ordered enrichment catalog
+  C6_cert_not_world: Certificate.reference=model_micro
+  C7_model_misspec: reference + materialize still exact-to-model
+  C8_nonstationarity: recert every new t
+  C9_probe_cost: break-even N
+  C10_false_accept: tau_star + risk-coverage curve
+
+tau* (alpha=0.05): 12.0
+  chosen: {'threshold': 12.0, 'fa_rate': 0.0, 'fa_ci95_hi': 0.0, 'coverage': 0.875, 'admissible': True}
+
+Probe ladder authorize_cheap:
+  hard: False (stable=True)
+  easy: True (stable=True)
+
+Enrichment catalog chosen:
+  hard: closure_enrich / fallback=None
+  easy: meanfield
+
+Break-even N:
+  1 query: 50020
+  200 queries: 270

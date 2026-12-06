@@ -1,0 +1,257 @@
+{
+  "config": {
+    "n_truth": 50000,
+    "truth_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "n_probe": 20000,
+    "n_probe_seeds": 5,
+    "t_steps": 40,
+    "betas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "topologies": [
+      "random",
+      "ring"
+    ],
+    "thresholds": [
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      8.0,
+      12.0,
+      20.0
+    ]
+  },
+  "cells": [
+    {
+      "topology": "random",
+      "beta": 0.0,
+      "err_mf_max": 0.0011929743913815516,
+      "noise_max": 0.0037609639731752114,
+      "err_over_noise": 0.3171991010523766,
+      "oracle_should_refuse": false,
+      "detector_ratio": 0.6914004300696868,
+      "gate_refuse_thr3": false,
+      "outcome_thr3": "true_accept"
+    },
+    {
+      "topology": "random",
+      "beta": 0.25,
+      "err_mf_max": 0.0012301989186234152,
+      "noise_max": 0.0036752055346111227,
+      "err_over_noise": 0.3347292844000312,
+      "oracle_should_refuse": false,
+      "detector_ratio": 1.414146038158304,
+      "gate_refuse_thr3": false,
+      "outcome_thr3": "true_accept"
+    },
+    {
+      "topology": "random",
+      "beta": 0.5,
+      "err_mf_max": 0.0021539016032473546,
+      "noise_max": 0.0033513227675676014,
+      "err_over_noise": 0.6427019277557267,
+      "oracle_should_refuse": false,
+      "detector_ratio": 1.8357778451440938,
+      "gate_refuse_thr3": false,
+      "outcome_thr3": "true_accept"
+    },
+    {
+      "topology": "random",
+      "beta": 0.75,
+      "err_mf_max": 0.006313585683428213,
+      "noise_max": 0.0036784459073188774,
+      "err_over_noise": 1.7163731212864348,
+      "oracle_should_refuse": false,
+      "detector_ratio": 3.7274514885950216,
+      "gate_refuse_thr3": true,
+      "outcome_thr3": "false_refuse"
+    },
+    {
+      "topology": "random",
+      "beta": 1.0,
+      "err_mf_max": 0.032764598903264885,
+      "noise_max": 0.003750473304464502,
+      "err_over_noise": 8.736123748504607,
+      "oracle_should_refuse": true,
+      "detector_ratio": 9.755354466051855,
+      "gate_refuse_thr3": true,
+      "outcome_thr3": "true_refuse"
+    },
+    {
+      "topology": "ring",
+      "beta": 0.0,
+      "err_mf_max": 0.001100863571764088,
+      "noise_max": 0.0032535156818772654,
+      "err_over_noise": 0.3383612311740554,
+      "oracle_should_refuse": false,
+      "detector_ratio": 0.824122004870698,
+      "gate_refuse_thr3": false,
+      "outcome_thr3": "true_accept"
+    },
+    {
+      "topology": "ring",
+      "beta": 0.25,
+      "err_mf_max": 0.0012431270365544922,
+      "noise_max": 0.003330361414248894,
+      "err_over_noise": 0.3732709102488981,
+      "oracle_should_refuse": false,
+      "detector_ratio": 0.841381953949168,
+      "gate_refuse_thr3": false,
+      "outcome_thr3": "true_accept"
+    },
+    {
+      "topology": "ring",
+      "beta": 0.5,
+      "err_mf_max": 0.003773566134228634,
+      "noise_max": 0.002886104642207599,
+      "err_over_noise": 1.3074945651804954,
+      "oracle_should_refuse": false,
+      "detector_ratio": 1.7713990391798196,
+      "gate_refuse_thr3": false,
+      "outcome_thr3": "true_accept"
+    },
+    {
+      "topology": "ring",
+      "beta": 0.75,
+      "err_mf_max": 0.017133148341235915,
+      "noise_max": 0.003509102450345142,
+      "err_over_noise": 4.882487355007479,
+      "oracle_should_refuse": false,
+      "detector_ratio": 7.953299849803309,
+      "gate_refuse_thr3": true,
+      "outcome_thr3": "false_refuse"
+    },
+    {
+      "topology": "ring",
+      "beta": 1.0,
+      "err_mf_max": 0.13140438263385834,
+      "noise_max": 0.005479968066600414,
+      "err_over_noise": 23.979041672660173,
+      "oracle_should_refuse": true,
+      "detector_ratio": 37.75542308908391,
+      "gate_refuse_thr3": true,
+      "outcome_thr3": "true_refuse"
+    }
+  ],
+  "curve": [
+    {
+      "threshold": 1.0,
+      "coverage_accept": 0.3,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 3,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 5
+    },
+    {
+      "threshold": 1.5,
+      "coverage_accept": 0.4,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 4,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 4
+    },
+    {
+      "threshold": 2.0,
+      "coverage_accept": 0.6,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 6,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 2
+    },
+    {
+      "threshold": 3.0,
+      "coverage_accept": 0.6,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 6,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 2
+    },
+    {
+      "threshold": 4.0,
+      "coverage_accept": 0.7,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 7,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 1
+    },
+    {
+      "threshold": 5.0,
+      "coverage_accept": 0.7,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 7,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 1
+    },
+    {
+      "threshold": 8.0,
+      "coverage_accept": 0.8,
+      "risk_among_accepts": 0.0,
+      "false_accept_rate": 0.0,
+      "true_accept": 8,
+      "false_accept": 0,
+      "true_refuse": 2,
+      "false_refuse": 0
+    },
+    {
+      "threshold": 12.0,
+      "coverage_accept": 0.9,
+      "risk_among_accepts": 0.1111111111111111,
+      "false_accept_rate": 0.1,
+      "true_accept": 8,
+      "false_accept": 1,
+      "true_refuse": 1,
+      "false_refuse": 0
+    },
+    {
+      "threshold": 20.0,
+      "coverage_accept": 0.9,
+      "risk_among_accepts": 0.1111111111111111,
+      "false_accept_rate": 0.1,
+      "true_accept": 8,
+      "false_accept": 1,
+      "true_refuse": 1,
+      "false_refuse": 0
+    }
+  ],
+  "summary_thr3": {
+    "threshold": 3.0,
+    "coverage_accept": 0.6,
+    "risk_among_accepts": 0.0,
+    "false_accept_rate": 0.0,
+    "true_accept": 6,
+    "false_accept": 0,
+    "true_refuse": 2,
+    "false_refuse": 2
+  },
+  "n_false_accept_thr3": 0,
+  "pass_no_false_accept_thr3": true,
+  "elapsed_seconds": 5.45435905456543
+}

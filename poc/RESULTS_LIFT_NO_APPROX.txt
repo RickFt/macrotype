@@ -1,0 +1,11 @@
+RESULTS_LIFT_NO_APPROX
+
+no soft approximation — authorize / enrich / materialize only
+
+easy path: view
+hard+enrich path: materialize
+chunked hard: materialize
+chunked easy: view
+C17 unbound raises: True
+C11 tiny probe: materialize
+duty_cycle: {'n': 4, 'frac_materialize': 0.5, 'frac_authorized_view': 0.5, 'note': 'no-approx: high frac_materialize is honesty, not failure'}

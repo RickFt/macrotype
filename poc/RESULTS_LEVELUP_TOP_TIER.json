@@ -1,0 +1,208 @@
+{
+  "goal": "level-up toward top-tier venue norms",
+  "hindcast": {
+    "n_cases": 8,
+    "macrotype_wins": 1,
+    "win_rate": 0.125,
+    "cases": [
+      {
+        "case": "FR/2014",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.004506579085068423,
+          "ar1": 0.005635339119702496,
+          "ets_holt": 0.007576902987879516,
+          "arima111": 0.005481098072934715,
+          "holt_lite": 0.008703938417685988,
+          "seasonal_naive": 0.005279694841304353
+        },
+        "best": "macrotype_operator",
+        "macrotype_rank": 1,
+        "macrotype_wins": true
+      },
+      {
+        "case": "FR/2019",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.010147293640498614,
+          "ar1": 0.008569478133837061,
+          "ets_holt": 0.005007555962066694,
+          "arima111": 0.003045260423834112,
+          "holt_lite": 0.008344035189664655,
+          "seasonal_naive": 0.00480655374285713
+        },
+        "best": "arima111",
+        "macrotype_rank": 6,
+        "macrotype_wins": false
+      },
+      {
+        "case": "US/2014",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.006214024464431142,
+          "ar1": 0.010545350534638964,
+          "ets_holt": 0.012294377451866833,
+          "arima111": 0.005030421918309167,
+          "holt_lite": 0.026719411703348885,
+          "seasonal_naive": 0.009508856945652167
+        },
+        "best": "arima111",
+        "macrotype_rank": 2,
+        "macrotype_wins": false
+      },
+      {
+        "case": "US/2019",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.013686923363238365,
+          "ar1": 0.010920355106752589,
+          "ets_holt": 0.014445084165107919,
+          "arima111": 0.013344807930792481,
+          "holt_lite": 0.01929679004384918,
+          "seasonal_naive": 0.012968864721428575
+        },
+        "best": "ar1",
+        "macrotype_rank": 4,
+        "macrotype_wins": false
+      },
+      {
+        "case": "DE/2014",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.013466455000819716,
+          "ar1": 0.01462868848756308,
+          "ets_holt": 0.002235307994333624,
+          "arima111": 0.004681544461871271,
+          "holt_lite": 0.003910891193809736,
+          "seasonal_naive": 0.007469482319565217
+        },
+        "best": "ets_holt",
+        "macrotype_rank": 5,
+        "macrotype_wins": false
+      },
+      {
+        "case": "DE/2019",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.014726950565484374,
+          "ar1": 0.0035042341531236532,
+          "ets_holt": 0.00600566330141762,
+          "arima111": 0.0032249330793911123,
+          "holt_lite": 0.010975163879578828,
+          "seasonal_naive": 0.0036471960446428564
+        },
+        "best": "arima111",
+        "macrotype_rank": 6,
+        "macrotype_wins": false
+      },
+      {
+        "case": "GB/2014",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.006245173367637805,
+          "ar1": 0.011023925578382363,
+          "ets_holt": 0.01148869524763794,
+          "arima111": 0.003579840224672759,
+          "holt_lite": 0.028802015899554483,
+          "seasonal_naive": 0.010992675297826087
+        },
+        "best": "arima111",
+        "macrotype_rank": 2,
+        "macrotype_wins": false
+      },
+      {
+        "case": "GB/2019",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.006044064683535822,
+          "ar1": 0.005177147073228647,
+          "ets_holt": 0.01683949610743906,
+          "arima111": 0.010613775099968966,
+          "holt_lite": 0.009745085292157576,
+          "seasonal_naive": 0.005037294487500002
+        },
+        "best": "seasonal_naive",
+        "macrotype_rank": 3,
+        "macrotype_wins": false
+      }
+    ],
+    "note": "ETS/ARIMA = strong classical bake-off (Chronos-Bolt still open; no soft serve \u2014 Macro-Type operator vs forecast baselines on CRPS)"
+  },
+  "network_grid": {
+    "n_cells": 7,
+    "cells": [
+      {
+        "label": "random_b0.0",
+        "ratio": 1.3484039977398137,
+        "err_mf_over_noise": 0.4603781709326903,
+        "err_enr_over_noise": null,
+        "path": "view",
+        "oracle_should_refuse": false
+      },
+      {
+        "label": "random_b0.5",
+        "ratio": 1.1805881940768492,
+        "err_mf_over_noise": 0.5379263505785189,
+        "err_enr_over_noise": null,
+        "path": "view",
+        "oracle_should_refuse": false
+      },
+      {
+        "label": "random_b1.0",
+        "ratio": 4.301535842549772,
+        "err_mf_over_noise": 2.1234605676163536,
+        "err_enr_over_noise": null,
+        "path": "refuse",
+        "oracle_should_refuse": false
+      },
+      {
+        "label": "ring_b0.0",
+        "ratio": 1.1284653780030363,
+        "err_mf_over_noise": 0.7313176947054575,
+        "err_enr_over_noise": null,
+        "path": "view",
+        "oracle_should_refuse": false
+      },
+      {
+        "label": "ring_b0.5",
+        "ratio": 1.5101207060422863,
+        "err_mf_over_noise": 0.6334560697170258,
+        "err_enr_over_noise": null,
+        "path": "view",
+        "oracle_should_refuse": false
+      },
+      {
+        "label": "ring_b0.75",
+        "ratio": 3.5672073973558325,
+        "err_mf_over_noise": 1.2062288158947185,
+        "err_enr_over_noise": 0.33355920824079893,
+        "path": "view_enriched",
+        "oracle_should_refuse": false
+      },
+      {
+        "label": "ring_b1.0",
+        "ratio": 13.853790357947688,
+        "err_mf_over_noise": 8.581407710031941,
+        "err_enr_over_noise": 0.7382755522385824,
+        "path": "view_enriched",
+        "oracle_should_refuse": true
+      }
+    ],
+    "false_accept_plain_view": 0,
+    "n_enriched": 2,
+    "n_refuse": 1
+  },
+  "system": {
+    "refresh_api": "MacroValue.refresh(delta|append_rows) IVM-lite",
+    "invalidates": [
+      "checkpoint",
+      "view authorizations"
+    ],
+    "no_approx": true
+  },
+  "remaining_open": [
+    "Amazon Chronos-Bolt weight bake-off (ETS/ARIMA proxy shipped)",
+    "AgentTorch LLM-agent city bake-off (different object)",
+    "native DBSP delta algebra (refresh is source-level IVM-lite)"
+  ]
+}

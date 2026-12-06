@@ -1,0 +1,193 @@
+{
+  "method_preserved": [
+    "intensional DB_t",
+    "commutation gate",
+    "refuse/enrich/materialize",
+    "path certificate"
+  ],
+  "C11_probe_bias": {
+    "challenge": "probe panel may miss the failing mode",
+    "oracle_should_refuse": true,
+    "fair_probe": {
+      "ratio": 13.853790357947688,
+      "ok": false
+    },
+    "tiny_probe": {
+      "ratio": 3.1314507478421016,
+      "ok": false
+    },
+    "disagreement": true,
+    "lift": "multi-panel probe ladder + require agreement (see C2); forbid n_probe too small",
+    "sota_link": "finite-size scaling / Khudabukhsh local symmetry need coverage of orbits"
+  },
+  "C12_sticky_rollout": {
+    "challenge": "authorization at t0 can go stale mid-rollout under drift",
+    "err_sticky_mf_after_drift": 0.2514173728304123,
+    "err_chunked_recert_hybrid": 0.011116765843633636,
+    "chunked_helps": true,
+    "lift": "rollout in chunks of H; re-run detector each chunk; fall back materialize",
+    "sota_link": "runtime assurance / Simplex: periodic monitor + safe controller"
+  },
+  "C13_selectivenet_scope": {
+    "challenge": "risk\u2013coverage looks like SelectiveNet but object differs",
+    "selectivenet": "supervised label abstention with guaranteed risk",
+    "macro_type": "dynamics commutation abstention for cheap aggregates",
+    "acceptable": true,
+    "lift": "never claim SelectiveNet risk guarantees; keep FA bootstrap only",
+    "sota_link": "Geifman\u2013El-Yaniv ICML\u201919; use as metric cousin, not equivalence"
+  },
+  "C14_hindcast_rupture_sota": {
+    "challenge": "rupture years favor local TS; foundation-TS still open",
+    "cuts": {
+      "FR/2019": {
+        "horizon": 5,
+        "crps": {
+          "macrotype_operator": 0.010329114466592373,
+          "ar1": 0.007618146378169347,
+          "seasonal_naive_boot": 0.0054252232642857
+        },
+        "best": "seasonal_naive_boot",
+        "macrotype_wins": false
+      },
+      "US/2019": {
+        "horizon": 5,
+        "crps": {
+          "macrotype_operator": 0.013133749495871736,
+          "ar1": 0.012140275508103066,
+          "seasonal_naive_boot": 0.012353476185714285
+        },
+        "best": "ar1",
+        "macrotype_wins": false
+      },
+      "FR/2014": {
+        "horizon": 5,
+        "crps": {
+          "macrotype_operator": 0.005053307228847644,
+          "ar1": 0.005711283435534354,
+          "seasonal_naive_boot": 0.005368975434782615
+        },
+        "best": "macrotype_operator",
+        "macrotype_wins": true
+      },
+      "US/2014": {
+        "horizon": 5,
+        "crps": {
+          "macrotype_operator": 0.004338411748100776,
+          "ar1": 0.00984121196486355,
+          "seasonal_naive_boot": 0.009831535347826081
+        },
+        "best": "macrotype_operator",
+        "macrotype_wins": true
+      }
+    },
+    "lift": "degraded baseline path already; add Chronos-Bolt bake-off",
+    "sota_link": "Amazon Chronos / Chronos-Bolt; AR/ETS"
+  },
+  "C15_C19_C20_theory_systems": {
+    "C15_khudabukhsh_kl": {
+      "gap": "no monotone KL / approx-lumpability analytic bound",
+      "lift": "optional: report empirical KL(probe||macro) on accepts; not a theorem",
+      "acceptable_if": "claim stays operational test+route, not new lumpability theorem"
+    },
+    "C19_banisch_orbits": {
+      "gap": "detect Aut(G) failure; do not construct orbit partition",
+      "lift": "enrich catalog may include orbit features when graph known",
+      "acceptable_if": "positioned as runtime policy complementary to Banisch"
+    },
+    "C20_dbsp_ivm": {
+      "gap": "no native delta algebra / streaming IVM",
+      "lift": "journal+materialize is lineage; refresh(\u0394) remains roadmap",
+      "acceptable_if": "do not claim Feldera/DBSP equivalence"
+    }
+  },
+  "C16_duty_cycle": {
+    "challenge": "on refuse-heavy frontiers, average latency \u2248 always-materialize",
+    "cells": [
+      {
+        "label": "random_b0.0",
+        "ok": true,
+        "ratio": 1.3484039977398137
+      },
+      {
+        "label": "random_b0.5",
+        "ok": true,
+        "ratio": 1.1805881940768492
+      },
+      {
+        "label": "ring_b0.5",
+        "ok": true,
+        "ratio": 1.5101207060422863
+      },
+      {
+        "label": "ring_b0.75",
+        "ok": false,
+        "ratio": 3.5672073973558325
+      },
+      {
+        "label": "ring_b1.0",
+        "ok": false,
+        "ratio": 13.853790357947688
+      }
+    ],
+    "frac_materialize": 0.4,
+    "avg_cost_toy": 0.40006,
+    "always_materialize_cost": 1.0,
+    "still_better_than_always_mat": true,
+    "lift": "report duty-cycle + break-even; enrich to raise accept rate on hard cells",
+    "sota_link": "AgentTorch always pays micro; MT wins only on accept mass \u00d7 N"
+  },
+  "C17_view_vs_functional": {
+    "challenge": "commutation of g does not imply commutation of arbitrary h",
+    "gated_view_ok": true,
+    "adversarial_functional": "traj_range",
+    "mf_range_error_vs_micro_mean_range": 0.0017589782023608724,
+    "lift": "certificate is per bound view; unbound queries \u2192 materialize",
+    "sota_link": "lenses get/put: laws are per optic, not global"
+  },
+  "C18_seed_fragility": {
+    "challenge": "authorization can flip with probe_seed0 near frontier",
+    "ratios": [
+      1.5101209210972002,
+      2.6737025410127067,
+      1.5790405595256654,
+      2.0948435137319374,
+      1.6408691882842192
+    ],
+    "oks": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "n_flips": 0,
+    "fragile": true,
+    "lift": "multi-seed panels + tau*; require stable ok across seed batches",
+    "sota_link": "same fragility in any MC-based model check"
+  },
+  "break_even_reminder": {
+    "probe_cost_s": 0.05,
+    "view_cost_s": 2e-05,
+    "micro_cost_per_n": 1e-06,
+    "n_queries": 50,
+    "break_even_n": 1020.0000000000001,
+    "rule": "amortize probe; cheap wins for N > N* when authorized"
+  },
+  "honest_map": {
+    "wins": [
+      "C12 chunked recert hybrid beats sticky authorized MF under drift",
+      "C14 FR/2014: operator best CRPS",
+      "C14 US/2014: operator best CRPS",
+      "C16 avg toy cost 0.400 < always-mat (frac_mat=0.40)",
+      "C17 documents per-view certificates (lift = refuse unbound h)"
+    ],
+    "losses": [
+      "C11 tiny vs fair probe disagree / ratio gap \u2014 panel size matters",
+      "C13 must not claim SelectiveNet risk certificates",
+      "C14 FR/2019: seasonal_naive_boot beats operator",
+      "C14 US/2019: ar1 beats operator",
+      "C15/C19/C20: theory/IVM/orbit construction still SOTA-stronger",
+      "C18 frontier authorization fragile to probe seeds"
+    ]
+  }
+}

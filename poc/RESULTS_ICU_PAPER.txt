@@ -1,0 +1,15 @@
+RESULTS_ICU_PAPER — Chronos health paper suite
+protocol: docs/08_HEALTH_EXPERIMENTS.md v2
+elapsed: 25.7s  fast=False
+hypotheses: H1=PASS, H2=PASS, H3=PASS, H4=PASS, H5=PASS, H6=PASS, H7=PASS, H8=PASS
+
+E2 ranks:
+  micro: ['P_staff', 'P_early', 'P_late', 'P0']
+  macro: ['P_staff', 'P_early', 'P_late', 'P0']
+
+E3 hindcast:
+  coverage=0.000 CRPS=0.5044 vs pers=0.1298 path=view_with_rupture_alert
+
+E7 certificate gallery keys: ok_view, forbidden_then_enriched_or_materialize, policy_example, baseline_refusal
+
+Full JSON: C:\Users\fingo\Downloads\Chronos\macrotype\poc\RESULTS_ICU_PAPER.json

@@ -1,0 +1,846 @@
+\documentclass[11pt,a4paper]{article}
+
+% Macro-Type methods preprint v3: expert / top-venue experiment norms
+% (NeurIPS checklist, ICML best practices, VLDB ablation + loss map).
+
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Macro-Type: Certified Aggregate Rights for Large Typed Populations},
+  hypertexnames=false
+}
+
+\theoremstyle{definition}
+\newtheorem{claim}{Claim}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Macro-Type: Certified Aggregate Rights\\
+for Large Typed Populations}}
+\author{Ricky Fingoue Tanko\\[2pt]
+\small Université de Rouen / Glauco AI\\[1pt]
+\small\texttt{ricky.fingoue-tanko@univ-rouen.fr}\\[2pt]
+\small\textit{Methods preprint: certified aggregate rights via a typed router}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large structured populations demand \emph{aggregate} answers at scale.
+Cheap mean-field or learned summaries ignore~$N$, but when a view fails to
+commute with the micro dynamics the error is a silent bias that volume does
+not wash out.
+
+\textbf{Macro-Type} treats the cohort as an intensional value
+$DB_t=(D_0,\text{journal},\sigma)$.
+A macro view may advance at cost independent of~$N$ \emph{only if} a
+commutation test passes; otherwise the engine enriches, refuses, or
+\texttt{materialize}s the exact lineage (never a soft uncertified number).
+Every answer carries a \textbf{path certificate} (route, detector ratio, cost).
+
+We contribute: (i)~semantics and a router with IVM-lite \texttt{refresh};
+(ii)~a lumpability proof for global coupling plus gate conservatism;
+(iii)~spine empirics that isolate the mechanism (hard-cell ablation), control
+false-accept risk, validate RelBench~\texttt{rel-f1} refusal, and show
+iso-question cost flat in~$N$, with an explicit loss map.
+Forecast bake-offs live in Appendix~\ref{app:artefacts}; they are not the
+claim. We authorize $N$-independent macro rollouts when the gate accepts; we
+do not replace LPM micro-simulators.
+\end{abstract}
+
+\noindent\textbf{Keywords.}
+Macro-Type; commutation; certificates; refusal; scalable aggregates;
+typed databases.
+
+\vspace{0.35em}
+\noindent\textit{Naming.}
+The reference engine is nicknamed ``Chronos'' in code.
+The paper is titled \textbf{Macro-Type} to avoid collision with Amazon Chronos
+TSFM~\cite{ansari2024chronos}.
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\paragraph{Problem.}
+Aggregate temporal queries on large populations are ubiquitous: employment
+rates, cohort risk, relational aggregates over evolving tables.
+Soft shortcuts (mean-field, uncertified surrogates) are cheap because they
+ignore~$N$; they are dangerous because non-commuting views yield systematic
+error that volume does not wash out.
+
+\paragraph{Two incomplete families.}
+Always-materialize simulators, including GPU Large Population
+Models~\cite{agenttorch2024,lpm2025,chopra2025agency}, stay faithful at
+$\Theta(N)$ per step.
+Always-approximate tools (online aggregation and AQP with error
+bars~\cite{hellerstein1997online,chaudhuri2017aqp}, soft scores) are cheap
+without a typed \emph{right} to advance a temporal macro view.
+
+\paragraph{Research question.}
+\begin{quote}
+When does a typed population value have the \emph{right} to answer an aggregate
+temporal query without touching the rows, and what machine-checkable artefact
+proves which path was taken?
+\end{quote}
+
+\paragraph{Positioning.}
+We do not invent lumpability~\cite{kemenySnell1960}, abstention, or IVM.
+We \emph{join} them into an operational router: test commutation on probes,
+enrich the observable when the scalar view fails, refuse or materialize under
+doubt, and emit a path certificate. Forecast bake-offs are useful artefacts,
+not the claim (App.~\ref{app:artefacts}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Semantics + router.} Intensional $DB_t$, commutation gate,
+        refuse/enrich/materialize, path certificates; IVM-lite
+        \texttt{refresh} invalidates authorizations (no soft stale views).
+  \item \textbf{Theory.} Strong lumpability for global coupling
+        (Claim~\ref{cl:global}); gate conservatism (Prop.~\ref{prop:gate}).
+  \item \textbf{Spine empirics.} Hard-cell ablation
+        (Figure~\ref{fig:spineabl}); gate FA CIs; RelBench~\texttt{rel-f1}
+        dual gate; iso-question cost; network baselines with an explicit
+        loss map (reproducible suite in App.~\ref{app:tests}).
+\end{enumerate}
+
+\paragraph{Reading guide.}
+Section~\ref{sec:method} defines the value, detector, and router.
+Section~\ref{sec:exp} answers Q1--Q5 in order: gate risk, ablation claim,
+futures ranking, loss map (incl.\ Rel-f1), then cost.
+Related work and limitations close the main text; appendices hold formal
+proofs, optional forecast charts, and the test map.
+
+\paragraph{Evaluation questions (stated a priori).}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item[Q1] Does the gate avoid false-accept at the operating threshold?
+  \item[Q2] Does enrichment cause the hard-cell gain (ablation)?
+  \item[Q3] Does ranking fidelity hold for authorized futures paths?
+  \item[Q4] Where do baselines win (loss map)?
+  \item[Q5] How does iso-question cost scale with~$N$?
+\end{enumerate}
+
+%======================================================================
+\section{Method}
+\label{sec:method}
+%======================================================================
+
+\subsection{Intensional value}
+
+\begin{equation}
+  DB_t \;\equiv\; \bigl(D_0,\;[\mathcal{M}_1,\ldots,\mathcal{M}_t],\;\sigma\bigr).
+\end{equation}
+$D_0$ is never discarded.
+\texttt{materialize} replays the journal under~$\sigma$ bit-exactly.
+Memory tracks $|D_0|+O(t)$ (intensional lineage; cf.\ lens/view
+update~\cite{foster2007lenses}).
+
+\subsection{Commutation and detector}
+
+A view~$g$ and macro operator~$M$ are authorized when
+$g\circ\mathcal{M}_{\mathrm{micro}}=M\circ g$
+holds in expectation under the engine's coupled RNG construction.
+On probes of size $n\ll N$ with $S$ seeds, define
+\begin{equation}
+  \widehat{r}
+  =
+  \frac{\max_t\lvert m_t-\mu_t\rvert}
+       {\widehat{\sigma}+\varepsilon_0},
+\end{equation}
+where $\mu_t$ is the probe mean trajectory, $\widehat{\sigma}$ the mean
+inter-seed standard deviation across seeds, $m_t$ the macro rollout, and
+$\varepsilon_0{=}10^{-12}$ a numerical floor.
+Defaults used throughout unless noted: $n{=}2\cdot10^4$, $S{=}5$,
+$\tau{=}3$. No-approx mode additionally requires multi-panel and seed-batch
+agreement (Section~\ref{sec:exp}).
+
+\paragraph{Enrichment.}
+When scalar $g(X)=e$ fails the gate, the router may try a richer observable
+(default hard-cell enricher: $V=(e,h)$ with local hiring summary~$h$) and a
+matching operator~$M'$, then retest. If no admissible enricher passes, the
+engine materializes or refuses; it never returns a soft uncertified number.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  node distance=1.15cm and 2.1cm,
+  st/.style={draw,minimum width=1.85cm,minimum height=0.75cm,align=center},
+  arr/.style={-{Latex},thick}
+]
+  \node[st,fill=blue!8] (dbt) {$DB_t$};
+  \node[st,fill=blue!8,right=of dbt] (dbtp) {$DB_{t+1}$};
+  \node[st,fill=green!10,below=of dbt] (vt) {$V_t$};
+  \node[st,fill=green!10,below=of dbtp] (vtp) {$V_{t+1}$};
+  \draw[arr] (dbt) -- node[above] {$\mathcal{M}_{\mathrm{micro}}$} (dbtp);
+  \draw[arr] (vt) -- node[above] {$M$} (vtp);
+  \draw[arr] (dbt) -- node[left] {$g$} (vt);
+  \draw[arr] (dbtp) -- node[right] {$g$} (vtp);
+\end{tikzpicture}
+\caption{Commutation diagram for authorized cheap evaluation.}
+\label{fig:commute}
+\end{figure}
+
+\begin{algorithm}[H]
+\caption{Macro-Type query router}
+\label{alg:router}
+\begin{algorithmic}[1]
+\Require value $DB_t$, view $g$, candidate operator $M$, threshold $\tau$,
+         optional enricher $\mathcal{E}$
+\State $\widehat{r}\gets\textsc{ProbeResidualRatio}(DB_t,g,M)$
+\If{$\widehat{r}\le\tau$}
+  \State \Return $\textsc{Rollout}(M)$ with certificate
+         $\langle\texttt{view},\widehat{r}\rangle$
+\ElsIf{$\mathcal{E}$ available}
+  \State $(g',M')\gets\mathcal{E}(g)$;
+        $\widehat{r}'\gets\textsc{ProbeResidualRatio}(DB_t,g',M')$
+  \If{$\widehat{r}'\le\tau$}
+    \State \Return $\textsc{Rollout}(M')$ with
+           $\langle\texttt{view\_enriched},\widehat{r}'\rangle$
+  \EndIf
+\EndIf
+\If{baseline gate required and operator loses validation}
+  \State \Return refuse with
+         $\langle\texttt{refused\_baseline},\widehat{r}\rangle$
+\Else
+  \State \Return $\textsc{Materialize}(DB_t)$ with
+         $\langle\texttt{materialize},\widehat{r}\rangle$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,
+              minimum height=0.68cm,minimum width=2.4cm},
+  diam/.style={draw,diamond,aspect=2.35,inner sep=0.5pt,align=center,
+               font=\sffamily\scriptsize},
+  arr/.style={-{Latex},thick},
+  lab/.style={font=\sffamily\scriptsize,text=black!70}
+]
+  % Vertical cascade = Algorithm 1 control flow
+  \node[box,fill=blue!8,minimum width=1.4cm] (db) at (0,2.55) {$DB_t$};
+  \node[box,fill=orange!12,minimum width=1.85cm] (det) at (0,1.55) {Detector};
+  \node[diam,fill=white] (q1) at (0,0.35) {$\widehat{r}\le\tau$?};
+  \node[box,fill=green!12] (view) at (3.55,0.35) {\texttt{view}};
+
+  \node[box,fill=yellow!12,minimum width=1.85cm] (doenr) at (0,-0.85)
+        {enrich};
+  \node[diam,fill=white] (q2) at (0,-1.95) {$\widehat{r}'\le\tau$?};
+  \node[box,fill=yellow!22] (enr) at (3.55,-1.95) {\texttt{view\_enriched}};
+
+  \node[box,fill=red!10] (mat) at (3.55,-3.2) {\texttt{materialize}};
+
+  \node[box,fill=gray!14,minimum width=2.05cm,minimum height=4.0cm]
+        (cert) at (6.65,-1.4) {Certificate};
+
+  \draw[arr] (db) -- (det);
+  \draw[arr] (det) -- (q1);
+  \draw[arr] (q1) -- node[lab,above] {yes} (view);
+  \draw[arr] (q1) -- node[lab,left] {no} (doenr);
+  \draw[arr] (doenr) -- (q2);
+  \draw[arr] (q2) -- node[lab,above] {yes} (enr);
+  \draw[arr] (q2) |- node[lab,near start,left] {no} (mat.west);
+
+  \draw[arr] (view.east) -- ([yshift=1.75cm]cert.west);
+  \draw[arr] (enr.east) -- ([yshift=-0.55cm]cert.west);
+  \draw[arr] (mat.east) -- ([yshift=-1.8cm]cert.west);
+\end{tikzpicture}
+\caption{Router cascade (Alg.~\ref{alg:router}): accept, else enrich and retest,
+else materialize; every path emits a certificate.}
+\label{fig:router}
+\end{figure}
+
+\subsection{Scoped claims}
+
+\begin{claim}[Global coupling]
+\label{cl:global}
+Under exchangeable agents with hiring depending only on global employment
+rate~$e$, the mean-field map on $g(X)=e$ commutes in expectation for all~$N$;
+the count partition is strongly lumpable~\cite{kemenySnell1960}.
+Full argument: Appendix~\ref{app:formal}.
+\end{claim}
+
+\begin{claim}[Local network]
+\label{cl:local}
+Under neighbor hiring with intensity~$\beta$, scalar~$e$ is not strongly
+lumpable in general.
+On a ring at large~$\beta$, Aut$(G)$ reductions~\cite{banisch2015voter} do not
+yield a useful closure; $\widehat{r}$ grows and the gate refuses soft mean-field.
+Extending to $V=(e,h)$ can restore near-noise error empirically.
+This claim is an obstruction statement, not a closed-form Aut$(G)$ theorem.
+\end{claim}
+
+\begin{proposition}[Gate conservatism]
+\label{prop:gate}
+Fix threshold $\tau$ and a probe protocol. If the detector returns
+\texttt{ok}=\texttt{false}, Macro-Type never serves an uncertified macro
+rollout (it attempts enrich, else materializes or refuses). If multi-panel
+or seed batches disagree, \texttt{ok}=\texttt{false}. Thus false-\emph{serve}
+of a rejected path is impossible by construction; residual risk is
+false-\emph{accept} under a finite probe (controlled empirically;
+$\tau^\star$ under an FA budget).
+\end{proposition}
+
+\subsection{IVM-lite refresh}
+
+\texttt{MacroValue.refresh}$(\Delta)$ updates the source (patch or append)
+and \emph{invalidates} checkpoints and view authorizations.
+Subsequent queries must re-pass the gate or materialize (no stale cheap path).
+This is source-level maintenance inspired by DBSP~\cite{dbsp2023}, not a full
+delta algebra.
+
+\subsection{Threat model and non-claims}
+
+We address \emph{silent wrong aggregates under volume}, not row-level OLTP,
+not clinical device certification, and not replacement of LPM agent richness.
+Certificates audit evaluation paths.
+Conformal prediction~\cite{vovk2005conformal} can wrap a surface's numeric
+\texttt{eps} when a coverage guarantee is required; it is orthogonal to the
+commutation gate and is not claimed here as automatic.
+
+%======================================================================
+\section{Experiments}
+\label{sec:exp}
+%======================================================================
+
+\subsection{Design}
+
+We evaluate the \emph{router}, not a forecasting bake-off.
+The spine asks whether the gate is safe (Q1), whether enrichment causes the
+hard-cell win (Q2), whether authorized futures preserve ranks (Q3), where
+baselines honestly win (Q4), and how authorized cost scales (Q5).
+
+\paragraph{Metrics.}
+(i)~max absolute trajectory error vs micro ensemble;
+(ii)~error/noise ratio;
+(iii)~gate confusion vs oracle (false-accept FA / false-refuse FR);
+(iv)~Kendall~$\tau$ of policy ranks;
+(v)~wall time vs~$N$.
+Hindcast CRPS appears only as a loss-map item and in App.~\ref{app:artefacts}.
+Gate FA rates use bootstrap CI95 over cells ($B{=}1000$).
+
+\paragraph{Protocol.}
+$T{=}40$; $\tau{=}3$; $n{=}2\cdot10^4$, $S{=}5$ unless noted.
+Topologies: random and ring, each with
+$\beta\in\{0,0.25,0.5,0.75,1\}$ ($10$ cells; diagnostic frontier).
+Truth: $N{=}3\cdot10^4$--$10^5$, $5$--$10$ micro seeds.
+Hardware: NVIDIA GeForce RTX~4070 Laptop GPU (local; cloud-\$ via a simple
+\texttt{CostModel}).
+Frozen rebuild and executable checks: App.~\ref{app:repro}--\ref{app:tests}.
+
+\subsection{Q1: Gate risk/coverage with CI}
+\label{sec:gate}
+
+At the operating threshold $\tau{=}3$ on the $10$-cell grid we observe
+FA${=}0$, coverage $0.70$, one false-refuse, and bootstrap FA-rate CI95
+$[0,0]$ (Figure~\ref{fig:gateci}).
+Loosening $\tau\ge12$ admits false-accept: the gate's loss map is therefore
+``too loose,'' not ``always accept.''
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_gate_fa_ci.png}
+\caption{False-accept rate vs~$\tau$ with bootstrap CI95 over cells.}
+\label{fig:gateci}
+\end{figure}
+
+\subsection{Q2: Ablation on the hard cell}
+\label{sec:ablation}
+
+The hard ring $\beta{=}1$ is the mechanism cell: scalar mean-field is wrong,
+yet a richer observable can still commute (Table~\ref{tab:ablation},
+Figures~\ref{fig:spineabl}--\ref{fig:spinegate}).
+Removing the gate (MF-always) fails silently.
+A gate without enrichment forces \texttt{materialize} (exact, $O(N)$).
+Gate+enrich recovers error $0.0055$ ($0.90\times$ noise) versus MF $0.134$
+($21.7\times$ noise): enrichment, not soft approximation, causes the cheap
+accurate path.
+
+\begin{table}[H]
+\centering
+\caption{Mechanism ablation on ring $\beta{=}1$ (max abs error vs micro).
+A1 error is~$0$ by construction: the path is exact \texttt{materialize}
+at $O(N)$, not a cheap approximate win.}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\toprule
+Variant & Err & $\times$noise & Path \\
+\midrule
+A0 MF-always (no gate) & 0.134 & 21.7 & uncertified \\
+A1 Gate refuse only & 0 & 0 & \texttt{materialize} \\
+A2 Gate + enrich & \textbf{0.0055} & \textbf{0.90} & \texttt{view\_enriched} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_spine_ablation_claim.png}
+\caption{Ablation claim: enrichment causes the cheap accurate path
+(ring $\beta{=}1$).}
+\label{fig:spineabl}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_spine_gate_paths.png}
+\caption{Gated paths vs silent MF failure across easy / mid / hard cells.}
+\label{fig:spinegate}
+\end{figure}
+
+\subsection{Q3: Futures ranking}
+
+A natural use of an authorized macro path is \emph{policy ranking} under shared
+shock futures (unemployment / crisis / budget style objectives).
+We draw shared futures, score five matched rule-family policies with the
+authorized macro operator, and compare the induced ranking to a micro ensemble
+on the same futures.
+Across seeds the Kendall rank correlation is $\tau{=}1.0$ (perfect agreement).
+As a negative control, an adversarial soft ranking (intentionally scrambled
+scores) yields $\tau{=}-1.0$ against the same micro order: ranking fidelity is
+not automatic for any cheap surrogate.
+Caveat: matched rule families by design; this validates authorized-path
+fidelity, not transfer to an external labor-market simulator.
+
+\subsection{Q4: Loss map (where we do not win)}
+
+A methods claim is incomplete without an explicit loss map.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Gate at $\tau{=}3$: false-refuse exists (count $1$ of $10$).
+  \item $\tau$ too loose: false-accept appears.
+  \item Rel-f1: a soft always-serve forecast would lose on held-out service;
+        the dual gate refuses (correct conservatism; Section~\ref{sec:relf1}).
+  \item Mid ring $\beta{=}0.5$: ungated EDMD can edge MF when MF is already OK
+        (the gate need not enrich; Table~\ref{tab:compare}).
+  \item Hindcast CRPS (appendix): AR(1) wins on FR/US $2019$; Macro-Type wins
+        on $2014$. Mixed forecast outcomes are expected and are \emph{not}
+        the spine claim.
+\end{itemize}
+
+\subsection{Rel-f1 dual-gate sensitivity (supports Q4)}
+\label{sec:relf1}
+
+Relational tables are a second surface for the same router idea.
+On RelBench~\cite{relbench2024} \texttt{rel-f1} ($857$ drivers, $74$ seasons)
+we accept a cheap operator only if
+$\mathrm{resid}\le\alpha\cdot\mathrm{vol}$
+\emph{and} the operator beats persistence on validation~$1990$--$1999$.
+Validation: resid~$0.0752$ vs persistence~$0.0742$ $\Rightarrow$ refuse.
+Held-out service~$2000$--$2008$: operator MAE~$0.0889$ vs persistence~$0.0602$
+(the refuse was justified).
+Figure~\ref{fig:relf1} sweeps~$\alpha$; the operating dual gate matches
+service outcomes across the sweep.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_relf1_sensitivity.png}
+\caption{Rel-f1 sensitivity: accept indicator vs~$\alpha$; decision match to
+held-out service.}
+\label{fig:relf1}
+\end{figure}
+
+\subsection{Q5: Iso-question cost vs $N$ (CPU + CUDA)}
+
+Cost claims are meaningful only for the \emph{same} question.
+We fix the ring $\beta{=}1$ dynamics and the employment-trajectory aggregate,
+then compare an authorized enriched view to a micro rollout of the same rule
+family (NumPy / torch CUDA).
+This is an honest LPM-class \emph{cost} proxy for this kernel, not an
+AgentTorch LLM-agent bake-off.
+The authorized view is flat in~$N$; at $N{=}10^5$ the CPU speedup is about
+$130\times$ (Figure~\ref{fig:iso}).
+
+\paragraph{CUDA scale (local).}
+At $N{=}10^7$, micro CUDA $\approx0.38$\,s vs NumPy $\approx15.7$\,s
+(employment rates agree within $2\cdot10^{-4}$).
+Authorized view rollout $\approx16$\,\textmu s.
+In a calibration scenario $S{=}200\times E{=}10$ at $N{=}10^7$, micro GPU
+is about $12.7$\,min ($\approx\$0.21$) versus a gated view path of
+$\approx0.16$\,s ($\approx\$7.6\cdot10^{-6}$), a cost ratio near
+$2.8\cdot10^{4}$; refused cells fall back to micro by design.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_iso_question_scale.png}
+\caption{Iso-question wall time vs~$N$ (log/log).}
+\label{fig:iso}
+\end{figure}
+
+\subsection{Cross-surface summary}
+
+\begin{table}[H]
+\centering
+\caption{Surfaces and paths (same engine).}
+\label{tab:cross}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Surface & Path & Takeaway \\
+\midrule
+Global coupling (easy) & \texttt{view} & Claim~\ref{cl:global}. \\
+Hard ring $\beta{=}1$ & \texttt{view\_enriched} & Ablation Q2 / Fig.~\ref{fig:spineabl}. \\
+Rel-f1 & refuse & Dual gate; service-validated. \\
+Futures ranking & \texttt{view} & Kendall $\tau{=}1$ ranks. \\
+Hindcast & mixed & Appendix artefact (loss map). \\
+ICU toy & view/enriched & Transfer illustration only. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Head-to-head on the network spine}
+\label{sec:compare}
+
+Against classical MF, ungated EDMD/Koopman, MarkovFlee-style count aggregation,
+and reduced-$N$ ABM on the same iso-question, the gated enricher wins on the
+hard cell and stays competitive where MF already works
+(Table~\ref{tab:compare}, Figures~\ref{fig:sotanet}--\ref{fig:sotawl}).
+Forecast bake-offs remain in App.~\ref{app:artefacts}.
+
+\begin{table}[H]
+\centering
+\caption{Honest win/loss on the network iso-question.}
+\label{tab:compare}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Where Macro-Type is better & Where alternatives are better / limits \\
+\midrule
+Hard ring $\beta{=}1$: gated enrich beats MF, EDMD, reduced-$N$
+  & Mid ring $\beta{=}0.5$: ungated EDMD can edge MF when MF already OK. \\
+Futures: Kendall $\tau{=}1$ vs micro; soft adversarial $\tau{=}-1$
+  & Soft ranking is a negative control, not a competitor. \\
+Rel-f1: refuse avoids worse-than-persistence serve
+  & Always-serve operator loses on service. \\
+Cost: view $\ll$ NumPy/CUDA at large $N$ when authorized
+  & Not a substitute for AgentTorch LLM-agent richness. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_sota_network_err.png}
+\caption{Network employment errors vs named baselines (reproducible suite).}
+\label{fig:sotanet}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_sota_winloss_board.png}
+\caption{Honest win/loss board summarizing Table~\ref{tab:compare}.}
+\label{fig:sotawl}
+\end{figure}
+
+\paragraph{No-approx discipline.}
+Under doubt the router enriches once, then materializes: multi-panel and
+seed-batch agreement, a minimum probe size, pathwise P95 checks, and chunked
+queries that fall back to full exact replay on any failed chunk.
+Certificates record \texttt{no\_approx}.
+Supporting charts: App.~\ref{app:artefacts}.
+
+%======================================================================
+\section{Related work}
+\label{sec:rw}
+%======================================================================
+
+\paragraph{Markov aggregation and lumpability.}
+Strong lumpability is classical~\cite{kemenySnell1960}.
+Network Aut$(G)$ reductions and approximate local
+symmetries~\cite{banisch2015voter,khudabukhsh2019} yield closed macros when
+symmetry holds; MarkovFlee-style count aggregation speeds movement
+ABMs~\cite{markovflee2023}.
+Those lines \emph{assume} or derive a useful closure.
+Macro-Type instead \emph{tests} commutation on probes and routes
+enrich/materialize when the scalar view fails (Claim~\ref{cl:local}).
+
+\paragraph{Large population simulators.}
+AgentTorch / LPMs~\cite{agenttorch2024,lpm2025,chopra2025agency} scale faithful
+micro agents on GPU and stress the limits of agency in agent-based models.
+We treat that class as the exact fallback and as the iso-question cost
+baseline on a shared kernel.
+Authorized macro rollouts are complementary when the gate accepts; they do
+not replace agent richness or LLM-city simulations.
+
+\paragraph{AQP, abstention, certificates.}
+Online aggregation and AQP~\cite{hellerstein1997online,chaudhuri2017aqp,li2018aqp}
+trade accuracy for speed with statistical error controls on static or
+sampling queries.
+Selective prediction / abstention~\cite{geifman2019selectivenet} refuses
+low-confidence answers.
+Our failure mode is different: \emph{temporal non-commutation} under volume,
+not sampling variance alone.
+Path certificates record which right was exercised; conformal
+wrappers~\cite{vovk2005conformal} remain optional per surface for numeric
+\texttt{eps}, orthogonal to the gate.
+
+\paragraph{Incremental views and dynamics surrogates.}
+DBSP~\cite{dbsp2023} maintains views under deltas; lenses address
+view-update~\cite{foster2007lenses}.
+Our \texttt{refresh} is IVM-lite (invalidate authorizations on source change),
+not a full delta algebra.
+EDMD / Koopman surrogates~\cite{williams2015koopman} appear as ungated
+baselines: useful when MF already works, unsafe when it does not
+(Table~\ref{tab:compare}).
+RelBench~\cite{relbench2024} supplies the relational dual-gate surface
+(\texttt{rel-f1}).
+
+\paragraph{Takeaway.}
+Prior work supplies the ingredients (lumpability, abstention, IVM, LPMs).
+Macro-Type's contribution is the \emph{operational join}: a typed router that
+refuses soft uncertified temporal macros and certifies the path taken.
+
+%======================================================================
+\section{Limitations}
+\label{sec:lim}
+%======================================================================
+
+Enrichment operators are chosen empirically; $\tau{=}3$ is a conventional
+operating point (false-accept appears only when $\tau$ is loosened far past
+it).
+The main gate grid is a $10$-cell diagnostic; a denser frontier ships as an
+artefact (App.~\ref{app:artefacts}).
+Futures ranking uses matched rule families, so it does not claim external
+labor-market transfer.
+Iso-question micro shares the kernel with the view; it is a cost proxy, not
+an AgentTorch LLM bake-off.
+The RelBench spine uses \texttt{rel-f1} only.
+ICU examples are transfer illustrations, not clinical validation.
+Open directions: Aut$(G)$/KL analytic bounds; native DBSP deltas;
+AgentTorch LLM cities; Chronos-Bolt weight bake-offs; additional RelBench
+tasks.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+
+Cheap aggregates under volume need a typed right, not a silent surrogate.
+Macro-Type supplies that right as a router with path certificates: accept
+under commutation, else enrich, refuse, or materialize.
+Read the spine in that order: gate risk (Q1), enrichment ablation (Q2,
+Figure~\ref{fig:spineabl}), futures ranking (Q3), honest loss map including
+Rel-f1 (Q4), then iso-question cost (Q5).
+What is new is the operational join across known silos, not a free-standing
+invention of lumpability or abstention.
+This draft is a deployable foundation: denser theory, more relational tasks,
+and richer LPM fallbacks are the natural next increments, not a one-shot
+rupture.
+
+\appendix
+\section{Reproduction}
+\label{app:repro}
+Frozen spine build (figures + PDF):
+\begin{verbatim}
+python poc/build_paper.py
+python -m pytest tests/ -q
+\end{verbatim}
+Optional artefact refresh:
+\begin{verbatim}
+cd poc
+python lift_no_approx.py
+python levelup_top_tier.py --fast
+python make_new_test_figures.py
+python local_mit_battery.py
+\end{verbatim}
+Spine artefacts: \path{RESULTS_EXPERT_SOLIDITY.json},
+\path{RESULTS_COMPARE_SOTA.json},
+\path{RESULTS_LIFT_NO_APPROX.json},
+\path{RESULTS_LOCAL_MIT.json}.
+
+\section{Optional artefacts (not the spine claim)}
+\label{app:artefacts}
+
+Forecast bake-offs, denser grids, and no-approx charts are shipped so
+reviewers need not re-derive them; they are \emph{not} the paper's main claim.
+See \path{poc/README.md}.
+
+\paragraph{No-approx charts.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig_noapprox_paths.png}
+\caption{Path taken under no-approx lifts (view only if fully authorized).}
+\label{fig:napaths}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figures/fig_noapprox_duty.png}\hfill
+\includegraphics[width=0.50\linewidth]{figures/fig_lift_breakeven.png}
+\caption{Left: duty cycle (materialize share is honesty).
+Right: break-even $N$ amortizing probe cost.}
+\label{fig:naduty}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_lift_tau_star.png}
+\caption{$\tau^\star$ under FA budget.}
+\label{fig:taustar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_lift_probe_ladder.png}
+\caption{Probe ladder stability (authorize only if panels agree).}
+\label{fig:ladder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig_lift_catalog.png}
+\caption{Enrichment catalog: first admissible operator, else materialize.}
+\label{fig:catalog}
+\end{figure}
+
+\paragraph{Hindcast / ETS / ARIMA bake-off.}
+Scripts: \path{poc/compare_sota.py}, \path{poc/levelup_top_tier.py}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig_sota_hindcast_crps.png}
+\caption{Hindcast CRPS: $2014$ Macro-Type best; $2019$ AR(1) wins.}
+\label{fig:sotahc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_levelup_network_grid.png}
+\caption{Expanded network frontier (artefact).}
+\label{fig:lvlnet}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_levelup_hindcast_ranks.png}
+\caption{Multi-country hindcast ranks under ETS/ARIMA bake-off.}
+\label{fig:lvlhc}
+\end{figure}
+
+Out of manuscript scope (optional future): Chronos-Bolt weights,
+AgentTorch LLM cities, native DBSP deltas, additional RelBench tasks.
+
+\section{Formal arguments}
+\label{app:formal}
+
+\begin{proposition}[Claim~\ref{cl:global}, detailed]
+\label{prop:global}
+Consider $N$ exchangeable binary agents. Let $E_t=\sum_i X_{t,i}$ and
+$e_t=E_t/N$. Suppose each unemployed agent is hired with probability
+$f(e_t)$ depending only on the global rate, and separations depend only on
+time (or on $e_t$). Then $(E_t)_{t\ge0}$ is a Markov chain on
+$\{0,\ldots,N\}$, and
+\[
+  \mathbb{E}[e_{t+1}\mid e_t]
+  =
+  e_t\bigl(1-\delta_t\bigr)+(1-e_t)\,f(e_t)
+  \;\equiv\;
+  M(e_t).
+\]
+In particular $g(X)=e$ is strongly lumpable and the mean-field map $M$
+commutes with $g$ in expectation for every~$N$.
+\end{proposition}
+\begin{proof}
+Conditional on $\mathcal{F}_t=\sigma(X_t)$, the next employment indicators of
+unemployed agents are i.i.d.\ Bernoulli$(f(e_t))$ and employed agents separate
+independently with probability $\delta_t$. Therefore the law of $E_{t+1}$
+depends on $X_t$ only through $E_t$. The one-step conditional expectation is
+the displayed $M$. Strong lumpability of the count partition follows from
+Kemeny--Snell (the transition probabilities $P(E_{t+1}=k'\mid E_t=k)$ are
+well-defined and independent of the particular micro-state in the fiber).
+\end{proof}
+
+\begin{remark}
+Claim~\ref{cl:local} is the complementary obstruction: when $f$ depends on
+local neighborhoods, $E_{t+1}\mid X_t$ is no longer a function of $E_t$ alone,
+so scalar mean-field is not strongly lumpable. The engine's response is
+empirical detection + enrich/materialize, not a new Aut$(G)$ theorem.
+\end{remark}
+
+\section{Certificate fields}
+\label{app:cert}
+Core: \texttt{path}, \texttt{exact}, \texttt{eps}, \texttt{confidence},
+\texttt{detector\_ratio}, \texttt{seconds}, \texttt{usd}, \texttt{detail}.
+No-approx lifts: \texttt{reference}, \texttt{no\_approx},
+\texttt{panels\_agree}, \texttt{seed\_stable}, \texttt{probe\_ladder\_ok},
+\texttt{pathwise\_p95}, \texttt{tau\_used}, \texttt{recert\_horizon}
+(\texttt{reference=model\_micro}).
+\texttt{eps} is surface-specific, not universal AQP~$\varepsilon$.
+
+\section{Test map (sufficiency vs SOTA norms)}
+\label{app:tests}
+\noindent Full suite at draft freeze: \texttt{pytest tests/} $\to$
+\textbf{107 passed}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Type laws / replay bit-exact: \path{tests/test_type_laws.py},
+        \path{tests/test_checkpoint.py}.
+  \item Commutation + $N$-flat cost: \path{tests/test_commutation.py}.
+  \item Network frontier + enrich: \path{tests/test_phase_b.py}.
+  \item Router engine (view/materialize/enrich/chunked/no-approx):
+        \path{tests/test_engine.py}, \path{tests/test_engine_limits.py},
+        \path{tests/test_lift_no_approx.py}.
+  \item Futures Kendall / hindcast mixed outcomes:
+        \path{tests/test_futures.py}, \path{tests/test_hindcast.py}.
+  \item Paper artefact locks:
+        \path{tests/test_paper_artifacts.py},
+        \path{tests/test_expert_solidity.py},
+        \path{tests/test_compare_sota.py}.
+  \item Numeric head-to-heads
+        (\path{tests/test_sota_grade.py}): named baselines; wins/losses;
+        live engine smokes.
+  \item Optional artefacts (\path{tests/test_levelup_top_tier.py}):
+        \texttt{refresh}; expanded grid; ETS/ARIMA
+        (Figures~\ref{fig:lvlnet}--\ref{fig:lvlhc}).
+  \item Transfer examples (not spine): ICU/Leo suites.
+\end{itemize}
+\noindent\textit{Vs top-tier.} Spine = router + certificates + ablation + Rel-f1.
+Remaining open: Chronos-Bolt weights, AgentTorch LLM cities, native DBSP
+deltas, multi-RelBench (stated as open, not approximated).
+
+\section{Methods checklist (NeurIPS/ICML-style)}
+\label{app:check}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Conceptual outline + Algorithm~\ref{alg:router}: yes.
+  \item Reading guide + evaluation questions Q1--Q5: yes.
+  \item Positioning vs lumpability / AQP / LPM / DBSP: Section~\ref{sec:rw}.
+  \item Explicit loss map and negative controls (futures soft $\tau{=}-1$): yes.
+  \item Ablation of components (gate / enrich): yes (Table~\ref{tab:ablation},
+        Figures~\ref{fig:spineabl}--\ref{fig:spinegate}).
+  \item Variance / CI on main gate claim: bootstrap CI95 on FA rate.
+  \item Hyperparameter sensitivity: $\tau$ sweep; Rel-f1 $\alpha$ sweep.
+  \item Loss map: false-refuse; loose $\tau$; EDMD mid; Rel-f1 refuse;
+        hindcast $2019$ in App.~\ref{app:artefacts}.
+  \item Seeds / $N$ / $\tau$ stated: Section~\ref{sec:exp}.
+  \item Code locks: \path{tests/test_expert_solidity.py},
+        \path{tests/test_lift_no_approx.py},
+        \path{tests/test_sota_grade.py}.
+  \item No soft approximation under doubt: multi-panel/seed refuse;
+        \texttt{query\_chunked} $\to$ full materialize.
+  \item Spine vs artefacts: forecast/ETS/expanded grid in
+        App.~\ref{app:artefacts} / \path{poc/README.md}.
+  \item Compute: CPU NumPy + optional CUDA timings; defaults $\tau{=}3$,
+        $\alpha{=}1.5$.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

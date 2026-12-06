@@ -1,0 +1,19 @@
+RESULTS — Leo-facing DOJO + BODHI tests
+all_pass=True  elapsed=13.9s
+
+L1_dojo_local_probe: PASS
+  → Local probe catches the lying aggregate without shipping the full cohort.
+
+L2_bodhi_admit_doubt: PASS
+  → Committee-style soft MF is optimistically wrong; system refuses it and serves enrich/materialize instead of a confidence gloss.
+
+L3_bodhi_surge_rupture: PASS
+  → Pre-surge forecast may look certifiable in validation; post-surge the system raises a rupture alert instead of fake coverage.
+
+L4_dojo_adversarial_ranking: PASS
+  → Under pressure for a fast MF protocol ranking, uncertified shortcuts are blocked; certified paths recover the micro ranking while soft MF paints untreated care too rosy.
+
+L5_bodhi_refuse_empty: PASS
+  → A constant ‘everything fine’ operator loses to persistence and is refused — no empty certificate.
+
+JSON: C:\Users\fingo\Downloads\Chronos\macrotype\poc\RESULTS_LEO_DOJO_BODHI.json

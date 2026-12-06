@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Not part of the paper release
+frontend/
+server/
+docs/
+
+# Heavy / local-only
+poc/data/
+poc/__pycache__/
+*.log
+
+# LaTeX build junk (keep PDF + sources)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Env / secrets
+.env
+.env.*
+*.pem
+credentials.json

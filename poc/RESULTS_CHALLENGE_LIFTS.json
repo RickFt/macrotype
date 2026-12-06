@@ -1,0 +1,277 @@
+{
+  "method_preserved": [
+    "intensional DB_t",
+    "commutation gate",
+    "refuse/enrich/materialize",
+    "path certificate"
+  ],
+  "challenge_map": {
+    "C1_empirical_gate": "tau_star under FA budget",
+    "C2_probe_vs_N": "probe ladder stability",
+    "C3_tau_conventional": "tau_star under declared alpha",
+    "C4_expectation_only": "pathwise P95 guard in engine",
+    "C5_enrich_heuristic": "ordered enrichment catalog",
+    "C6_cert_not_world": "Certificate.reference=model_micro",
+    "C7_model_misspec": "reference + materialize still exact-to-model",
+    "C8_nonstationarity": "recert every new t",
+    "C9_probe_cost": "break-even N",
+    "C10_false_accept": "tau_star + risk-coverage curve"
+  },
+  "cells_for_tau": [
+    {
+      "label": "random_b0.0",
+      "detector_ratio": 1.3484039977398137,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 0.4603781709326903
+    },
+    {
+      "label": "ring_b0.5",
+      "detector_ratio": 1.5101207060422863,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 0.6334560697170258
+    },
+    {
+      "label": "ring_b1.0",
+      "detector_ratio": 13.853790357947688,
+      "oracle_should_refuse": true,
+      "err_mf_over_noise": 8.581407710031941
+    },
+    {
+      "label": "random_b0.5",
+      "detector_ratio": 1.1805881940768492,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 0.6347687937980553
+    },
+    {
+      "label": "ring_b0.0",
+      "detector_ratio": 1.1284653780030363,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 0.7674536296553248
+    },
+    {
+      "label": "random_b1.0",
+      "detector_ratio": 4.301535842549772,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 1.4418538186503862
+    },
+    {
+      "label": "ring_b0.75",
+      "detector_ratio": 3.5672073973558325,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 1.429362066898317
+    },
+    {
+      "label": "random_b0.25",
+      "detector_ratio": 1.1946224596587989,
+      "oracle_should_refuse": false,
+      "err_mf_over_noise": 0.8263872541759582
+    }
+  ],
+  "C1_C3_C10_tau_calibration": {
+    "alpha": 0.05,
+    "curve": [
+      {
+        "threshold": 1.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.0,
+        "admissible": true
+      },
+      {
+        "threshold": 1.5,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.5,
+        "admissible": true
+      },
+      {
+        "threshold": 2.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.625,
+        "admissible": true
+      },
+      {
+        "threshold": 3.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.625,
+        "admissible": true
+      },
+      {
+        "threshold": 4.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.75,
+        "admissible": true
+      },
+      {
+        "threshold": 5.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.875,
+        "admissible": true
+      },
+      {
+        "threshold": 8.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.875,
+        "admissible": true
+      },
+      {
+        "threshold": 12.0,
+        "fa_rate": 0.0,
+        "fa_ci95_hi": 0.0,
+        "coverage": 0.875,
+        "admissible": true
+      },
+      {
+        "threshold": 20.0,
+        "fa_rate": 0.125,
+        "fa_ci95_hi": 0.375,
+        "coverage": 1.0,
+        "admissible": false
+      }
+    ],
+    "tau_star": 12.0,
+    "chosen": {
+      "threshold": 12.0,
+      "fa_rate": 0.0,
+      "fa_ci95_hi": 0.0,
+      "coverage": 0.875,
+      "admissible": true
+    },
+    "rule": "max \u03c4 with bootstrap FA CI95 upper \u2264 \u03b1"
+  },
+  "C2_probe_ladder": {
+    "hard_ring_b1": {
+      "topology": "ring",
+      "beta": 1.0,
+      "threshold": 3.0,
+      "err_mf": 0.13301438263385845,
+      "levels": [
+        {
+          "n_probe": 1000,
+          "ratio": 8.344168858668716,
+          "ok": false
+        },
+        {
+          "n_probe": 3000,
+          "ratio": 13.853790357947688,
+          "ok": false
+        },
+        {
+          "n_probe": 6000,
+          "ratio": 13.443806061083853,
+          "ok": false
+        }
+      ],
+      "ladder_stable": true,
+      "authorize_cheap": false,
+      "rule": "authorize iff largest probe ok AND all levels agree"
+    },
+    "easy_random_b0": {
+      "topology": "random",
+      "beta": 0.0,
+      "threshold": 3.0,
+      "err_mf": 0.005034037205001174,
+      "levels": [
+        {
+          "n_probe": 1000,
+          "ratio": 1.4800528496686707,
+          "ok": true
+        },
+        {
+          "n_probe": 3000,
+          "ratio": 1.3484039977398137,
+          "ok": true
+        },
+        {
+          "n_probe": 6000,
+          "ratio": 2.162376552985246,
+          "ok": true
+        }
+      ],
+      "ladder_stable": true,
+      "authorize_cheap": true,
+      "rule": "authorize iff largest probe ok AND all levels agree"
+    }
+  },
+  "C5_enrichment_catalog": {
+    "hard_ring_b1": {
+      "topology": "ring",
+      "beta": 1.0,
+      "catalog": [
+        {
+          "name": "meanfield",
+          "ratio": 13.853790357947688,
+          "ok": false,
+          "err": 0.13301438263385845,
+          "err_over_noise": 8.581407710031941
+        },
+        {
+          "name": "closure_enrich",
+          "ratio": 0.7382755522385824,
+          "ok": true,
+          "err": 0.011443491570722775,
+          "err_over_noise": 0.7382755522385824
+        }
+      ],
+      "chosen": "closure_enrich",
+      "fallback": null,
+      "rule": "first catalog entry with ok=True; else materialize"
+    },
+    "easy_random_b0": {
+      "topology": "random",
+      "beta": 0.0,
+      "catalog": [
+        {
+          "name": "meanfield",
+          "ratio": 1.3484039977398137,
+          "ok": true,
+          "err": 0.005034037205001174,
+          "err_over_noise": 0.4603781709326903
+        },
+        {
+          "name": "closure_enrich",
+          "ratio": 0.4603781709326903,
+          "ok": true,
+          "err": 0.005034037205001174,
+          "err_over_noise": 0.4603781709326903
+        }
+      ],
+      "chosen": "meanfield",
+      "fallback": null,
+      "rule": "first catalog entry with ok=True; else materialize"
+    }
+  },
+  "C8_recert": {
+    "every_steps": 1,
+    "on_regime_alarm": true,
+    "engine_behavior": "CommutationDetector.check re-runs when t != checked_t",
+    "lift": "authorization is not sticky across horizons"
+  },
+  "C9_break_even": {
+    "one_query": {
+      "probe_cost_s": 0.05,
+      "view_cost_s": 2e-05,
+      "micro_cost_per_n": 1e-06,
+      "n_queries": 1,
+      "break_even_n": 50020.00000000001,
+      "rule": "amortize probe; cheap wins for N > N* when authorized"
+    },
+    "many_queries_200": {
+      "probe_cost_s": 0.05,
+      "view_cost_s": 2e-05,
+      "micro_cost_per_n": 1e-06,
+      "n_queries": 200,
+      "break_even_n": 270.00000000000006,
+      "rule": "amortize probe; cheap wins for N > N* when authorized"
+    }
+  },
+  "C4_C6_banners": {
+    "pathwise_guard": "CommutationDetector.pathwise_guard=True (default): ok requires residual_vs_mean AND pathwise P95 \u2264 \u03c4\u00b7noise",
+    "reference": "Certificate.reference='model_micro': exact/authorized are relative to the registered kernel, not the physical world"
+  }
+}

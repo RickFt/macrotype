@@ -1,0 +1,17 @@
+RESULTS_COMPARE_SOTA
+
+WINS:
+  + network/easy_random_b0: best traj error among methods
+  + network/hard_ring_b1: best traj error among methods
+  + hindcast/FR/2014: best CRPS
+  + hindcast/US/2014: best CRPS
+  + futures: τ=1.00 vs adversarial soft τ=-1.00
+  + rel-f1: gated refuse beats always-serve operator on service MAE
+  + cost: authorized view << micro NumPy and << micro CUDA at large N
+
+LOSSES:
+  - network/mid_ring_b05: edmd_ungated beats Macro-Type (MT rank 2)
+  - hindcast/FR/2019: ar1 wins (MT #4)
+  - hindcast/US/2019: ar1 wins (MT #3)
+  - scope: not a substitute for AgentTorch LLM-agent behavioral richness (different object; CUDA here is same-kernel LPM-class cost)
+  - mid-coupling cells: ungated EDMD can fit slightly better when MF already OK (gate conservatism / no need to enrich)

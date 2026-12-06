@@ -1,0 +1,36 @@
+﻿Loading Database object from C:\Users\fingo\AppData\Local\relbench\relbench\Cache/rel-f1/db...
+Done in 0.04 seconds.
+rel-f1 charge : 806 pilotes, saisons 1950-2009, 20,323 participations reelles
+
+==============================================================================
+A. VUE INCREMENTALE EXACTE (esprit DBSP) � comptage pilotes actifs/saison
+==============================================================================
+  60 saisons, 20,323 evenements reels
+  egalite incremental == re-scan : EXACTE sur toutes les saisons
+  cout cumule re-scan :     33.2 ms | incremental :   10.8 ms | rapport x3
+  [stress x500, 10,161,500 ev.] re-scan derniere saison : 0.573s (2.70e-05$) | delta : 0.084s | rapport x7
+
+==============================================================================
+B. PREVISION DE VUE CERTIFIEE � retention des pilotes (reelle)
+==============================================================================
+  serie reelle : retention moyenne 67.3%, volatilite d'une saison 0.124
+  backtest validation 1990-1999 : MAE operateur=0.0752 (0.61x volatilite) vs persistance=0.0742
+  gate a 2 conditions -> REFUSE : la prevision ne sera pas servie
+  controle service 2000-2008 : MAE operateur=0.0889 | persistance=0.0602 | moyenne-historique=0.0840
+  certificat : path=materialize, eps=0.1991, r=0.61 (gate: residu<=1.5xvol ET bat la persistance)
+  le gate a-t-il pris la bonne decision au vu du service ? OUI
+
+==============================================================================
+C. BIDIRECTIONNALITE � de l'agregat aux lignes reelles
+==============================================================================
+  anomalie detectee au niveau VUE : pire retention 36.3% en 1960->1961
+  descente au niveau MICRO (exact, depuis la source) : 58 pilotes sortis, dont :
+    - Pete Lovely
+    - Vic Wilson
+    - M�rio de Ara�jo Cabral
+    - Nasif Est�fano
+    - Rodger Ward
+    - Carlos Menditeguy
+    - Alberto Rodriguez Larreta
+    - Jos� Froil�n Gonz�lez
+  (reponse exacte : ce sont les lignes de la source, pas une estimation)

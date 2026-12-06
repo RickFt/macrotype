@@ -1,0 +1,5 @@
+numpy>=1.24
+matplotlib>=3.7
+pytest>=7.0
+# optional: torch (CUDA iso-question timings)
+# optional: relbench / pytorch-frame for live Rel-f1 Hub load

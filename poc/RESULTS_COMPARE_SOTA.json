@@ -1,0 +1,266 @@
+{
+  "A_network": {
+    "cells": [
+      {
+        "label": "easy_random_b0",
+        "topology": "random",
+        "beta": 0.0,
+        "noise": 0.003124526631814156,
+        "methods": {
+          "macrotype_gated": {
+            "err": 0.0014033193136250288,
+            "path": "view",
+            "r": 1.1674335857793647
+          },
+          "meanfield_always": {
+            "err": 0.0014033193136250288
+          },
+          "edmd_ungated": {
+            "err": 0.002079120898614617
+          },
+          "markovflee_style_count_macro": {
+            "err": 0.0014033193136250288,
+            "note": "count-level Markov \u2261 MF for this observable"
+          },
+          "reduced_N_1k": {
+            "err": 0.01000555555555549
+          },
+          "micro_noise_floor": {
+            "err": 0.003124526631814156
+          }
+        },
+        "best_method": "macrotype_gated",
+        "macrotype_rank_among_methods": 1
+      },
+      {
+        "label": "mid_ring_b05",
+        "topology": "ring",
+        "beta": 0.5,
+        "noise": 0.004366115318185618,
+        "methods": {
+          "macrotype_gated": {
+            "err": 0.004123326993522913,
+            "path": "view",
+            "r": 1.966391988916538
+          },
+          "meanfield_always": {
+            "err": 0.004123326993522913
+          },
+          "edmd_ungated": {
+            "err": 0.0024876362263727136
+          },
+          "markovflee_style_count_macro": {
+            "err": 0.004123326993522913,
+            "note": "count-level Markov \u2261 MF for this observable"
+          },
+          "reduced_N_1k": {
+            "err": 0.007099999999999995
+          },
+          "micro_noise_floor": {
+            "err": 0.004366115318185618
+          }
+        },
+        "best_method": "edmd_ungated",
+        "macrotype_rank_among_methods": 2
+      },
+      {
+        "label": "hard_ring_b1",
+        "topology": "ring",
+        "beta": 1.0,
+        "noise": 0.004750364509431217,
+        "methods": {
+          "macrotype_gated": {
+            "err": 0.004149524934583537,
+            "path": "view_enriched",
+            "r": 37.36685198259959
+          },
+          "meanfield_always": {
+            "err": 0.13515327152274725
+          },
+          "edmd_ungated": {
+            "err": 0.0071162577660054405
+          },
+          "markovflee_style_count_macro": {
+            "err": 0.13515327152274725,
+            "note": "count-level Markov \u2261 MF for this observable"
+          },
+          "reduced_N_1k": {
+            "err": 0.01090000000000002
+          },
+          "micro_noise_floor": {
+            "err": 0.004750364509431217
+          }
+        },
+        "best_method": "macrotype_gated",
+        "macrotype_rank_among_methods": 1
+      }
+    ],
+    "cost_scale": [
+      {
+        "N": 10000,
+        "micro_numpy_s": 0.01134283333279503,
+        "micro_numpy_std": 0.0009432092916567293,
+        "micro_cuda_s": 0.021941099999821745,
+        "macrotype_view_s": 0.0007635174999450101,
+        "speedup_vs_numpy": 14.856022728505843,
+        "speedup_vs_cuda": 28.736865888996626
+      },
+      {
+        "N": 50000,
+        "micro_numpy_s": 0.048304266664975636,
+        "micro_numpy_std": 0.0005384847498946006,
+        "micro_cuda_s": 0.022608100000070408,
+        "macrotype_view_s": 0.0007635174999450101,
+        "speedup_vs_numpy": 63.26543487013015,
+        "speedup_vs_cuda": 29.610454248525652
+      },
+      {
+        "N": 100000,
+        "micro_numpy_s": 0.09727226666533777,
+        "micro_numpy_std": 0.0009320274150446231,
+        "micro_cuda_s": 0.02602620000106981,
+        "macrotype_view_s": 0.0007635174999450101,
+        "speedup_vs_numpy": 127.4001796584145,
+        "speedup_vs_cuda": 34.08723441564111
+      }
+    ],
+    "agent_torch_note": "agent-torch package importable; published LLM-archetype city models are separate repos. Here micro CUDA = LPM-class cost proxy on the same employment kernel (iso-question)."
+  },
+  "B_hindcast": {
+    "cases": [
+      {
+        "case": "FR/2014",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.0047706095821215665,
+          "ar1": 0.0058988693587874235,
+          "holt_ets_lite": 0.00793734170371834,
+          "persistence": 0.008547999999999997,
+          "hist_mean": 0.007103499999999999
+        },
+        "best": "macrotype_operator",
+        "macrotype_rank": 1
+      },
+      {
+        "case": "US/2014",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.005595704130496705,
+          "ar1": 0.010230861065423258,
+          "holt_ets_lite": 0.02782974640564321,
+          "persistence": 0.017541999999999995,
+          "hist_mean": 0.017418249999999996
+        },
+        "best": "macrotype_operator",
+        "macrotype_rank": 1
+      },
+      {
+        "case": "FR/2019",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.01040328706251338,
+          "ar1": 0.007500149244301169,
+          "holt_ets_lite": 0.00826860611890073,
+          "persistence": 0.008313999999999985,
+          "hist_mean": 0.02307400000000001
+        },
+        "best": "ar1",
+        "macrotype_rank": 4
+      },
+      {
+        "case": "US/2019",
+        "H": 5,
+        "crps": {
+          "macrotype_operator": 0.013568911585281836,
+          "ar1": 0.011960507921402453,
+          "holt_ets_lite": 0.019056903829252216,
+          "persistence": 0.012938000000000005,
+          "hist_mean": 0.017923862068965513
+        },
+        "best": "ar1",
+        "macrotype_rank": 3
+      }
+    ]
+  },
+  "C_futures": {
+    "rows": [
+      {
+        "seed": 7,
+        "tau_macro_micro": 1.0,
+        "tau_adversarial_soft_micro": -1.0
+      },
+      {
+        "seed": 8,
+        "tau_macro_micro": 1.0,
+        "tau_adversarial_soft_micro": -1.0
+      },
+      {
+        "seed": 9,
+        "tau_macro_micro": 1.0,
+        "tau_adversarial_soft_micro": -1.0
+      },
+      {
+        "seed": 10,
+        "tau_macro_micro": 1.0,
+        "tau_adversarial_soft_micro": -1.0
+      }
+    ],
+    "mean_tau_macrotype": 1.0,
+    "mean_tau_adversarial": -1.0
+  },
+  "D_relf1": {
+    "available": true,
+    "gate_refuses": true,
+    "val_resid": 0.07520765291393398,
+    "val_persist": 0.07420162617016252,
+    "methods": {
+      "macrotype_gate": {
+        "action": "refuse",
+        "service_mae": 0.060248171045272504
+      },
+      "always_serve_operator": {
+        "action": "serve",
+        "service_mae": 0.08887362322953948
+      },
+      "persistence": {
+        "action": "serve",
+        "service_mae": 0.060248171045272504
+      },
+      "hist_mean": {
+        "action": "serve",
+        "service_mae": 0.0840331828979711
+      }
+    },
+    "best_on_service": "macrotype_gate",
+    "always_serve_worse_than_pers": true
+  },
+  "win_loss": {
+    "wins": [
+      "network/easy_random_b0: best traj error among methods",
+      "network/hard_ring_b1: best traj error among methods",
+      "hindcast/FR/2014: best CRPS",
+      "hindcast/US/2014: best CRPS",
+      "futures: \u03c4=1.00 vs adversarial soft \u03c4=-1.00",
+      "rel-f1: gated refuse beats always-serve operator on service MAE",
+      "cost: authorized view << micro NumPy and << micro CUDA at large N"
+    ],
+    "losses": [
+      "network/mid_ring_b05: edmd_ungated beats Macro-Type (MT rank 2)",
+      "hindcast/FR/2019: ar1 wins (MT #4)",
+      "hindcast/US/2019: ar1 wins (MT #3)",
+      "scope: not a substitute for AgentTorch LLM-agent behavioral richness (different object; CUDA here is same-kernel LPM-class cost)",
+      "mid-coupling cells: ungated EDMD can fit slightly better when MF already OK (gate conservatism / no need to enrich)"
+    ]
+  },
+  "elapsed_seconds": 23.872179746627808,
+  "baselines_legend": {
+    "meanfield_always": "Classical MF, no gate (Banisch easy-case / epidemiology MF)",
+    "edmd_ungated": "Koopman/EDMD learned operator, always served",
+    "markovflee_style_count_macro": "Count-level Markov aggregation \u2261 MF for e",
+    "reduced_N_1k": "Small-N ABM aggregation proxy",
+    "micro_cuda": "GPU micro \u2014 AgentTorch/LPM-class cost on same kernel",
+    "ar1_holt_pers_hist": "Standard forecasting baselines (+ ETS-lite)",
+    "adversarial_soft_rank": "Reversed certified ranking (no commutation rights)",
+    "always_serve_operator": "Rel-f1 forecast without refuse gate"
+  }
+}

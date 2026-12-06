@@ -1,0 +1,23 @@
+RESULTS_CHALLENGE_REALITY_SOTA
+
+WINS:
+  + C12 chunked recert hybrid beats sticky authorized MF under drift
+  + C14 FR/2014: operator best CRPS
+  + C14 US/2014: operator best CRPS
+  + C16 avg toy cost 0.400 < always-mat (frac_mat=0.40)
+  + C17 documents per-view certificates (lift = refuse unbound h)
+
+LOSSES / OPEN GAPS:
+  - C11 tiny vs fair probe disagree / ratio gap — panel size matters
+  - C13 must not claim SelectiveNet risk certificates
+  - C14 FR/2019: seasonal_naive_boot beats operator
+  - C14 US/2019: ar1 beats operator
+  - C15/C19/C20: theory/IVM/orbit construction still SOTA-stronger
+  - C18 frontier authorization fragile to probe seeds
+
+Lifts (keep method):
+  C11_probe_bias: multi-panel probe ladder + require agreement (see C2); forbid n_probe too small
+  C12_sticky_rollout: rollout in chunks of H; re-run detector each chunk; fall back materialize
+  C16_duty_cycle: report duty-cycle + break-even; enrich to raise accept rate on hard cells
+  C17_view_vs_functional: certificate is per bound view; unbound queries → materialize
+  C18_seed_fragility: multi-seed panels + tau*; require stable ok across seed batches

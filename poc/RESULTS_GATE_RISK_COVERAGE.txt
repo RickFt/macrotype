@@ -1,0 +1,15 @@
+RESULTS_GATE_RISK_COVERAGE
+elapsed=5.5s fast=False
+thr=3 false_accept=0  pass_no_FA=True
+thr3 coverage=0.60 risk|accept=0.00
+
+curve:
+{'threshold': 1.0, 'coverage_accept': 0.3, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 3, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 5}
+{'threshold': 1.5, 'coverage_accept': 0.4, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 4, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 4}
+{'threshold': 2.0, 'coverage_accept': 0.6, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 6, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 2}
+{'threshold': 3.0, 'coverage_accept': 0.6, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 6, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 2}
+{'threshold': 4.0, 'coverage_accept': 0.7, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 7, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 1}
+{'threshold': 5.0, 'coverage_accept': 0.7, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 7, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 1}
+{'threshold': 8.0, 'coverage_accept': 0.8, 'risk_among_accepts': 0.0, 'false_accept_rate': 0.0, 'true_accept': 8, 'false_accept': 0, 'true_refuse': 2, 'false_refuse': 0}
+{'threshold': 12.0, 'coverage_accept': 0.9, 'risk_among_accepts': 0.1111111111111111, 'false_accept_rate': 0.1, 'true_accept': 8, 'false_accept': 1, 'true_refuse': 1, 'false_refuse': 0}
+{'threshold': 20.0, 'coverage_accept': 0.9, 'risk_among_accepts': 0.1111111111111111, 'false_accept_rate': 0.1, 'true_accept': 8, 'false_accept': 1, 'true_refuse': 1, 'false_refuse': 0}

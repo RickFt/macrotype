@@ -1,0 +1,29 @@
+﻿==============================================================================
+PHASE B � frontiere de commutation (T=40, verite: 10 runs N=100,000)
+==============================================================================
+
+--- topologie : random (localement arborescent, sans clustering) ---
+ beta | chom.pic | bruitMax |   MF max | EDMD max |  ENR max |        detecteur
+------------------------------------------------------------------------------
+ 0.00 |  40.92% |  0.00178 |  0.00095 |  0.00214 |  0.00095 |   commutation OK (r=0.7)
+ 0.25 |  43.28% |  0.00202 |  0.00100 |  0.00154 |  0.00095 |   commutation OK (r=1.4)
+ 0.50 |  46.29% |  0.00218 |  0.00163 |  0.00344 |  0.00155 |   commutation OK (r=1.8)
+ 0.75 |  50.93% |  0.00228 |  0.00655 |  0.00512 |  0.00160 | VUE MF INTERDITE (r=3.7)
+ 1.00 |  57.59% |  0.00228 |  0.03152 |  0.00397 |  0.00282 | VUE MF INTERDITE (r=9.8)
+
+--- topologie : ring (anneau 1D, forte structure locale) ---
+ beta | chom.pic | bruitMax |   MF max | EDMD max |  ENR max |        detecteur
+------------------------------------------------------------------------------
+ 0.00 |  40.91% |  0.00163 |  0.00086 |  0.00178 |  0.00086 |   commutation OK (r=0.8)
+ 0.25 |  43.26% |  0.00168 |  0.00092 |  0.00203 |  0.00088 |   commutation OK (r=0.8)
+ 0.50 |  46.32% |  0.00194 |  0.00366 |  0.00190 |  0.00100 |   commutation OK (r=1.8)
+ 0.75 |  51.22% |  0.00180 |  0.01864 |  0.00390 |  0.00124 | VUE MF INTERDITE (r=8.0)
+ 1.00 |  59.30% |  0.00302 |  0.13190 |  0.00615 |  0.00531 | VUE MF INTERDITE (r=37.8)
+
+Lecture (erreurs = max sur toute la trajectoire, vs verite N=100k) :
+  - MF   : vue champ moyen 1D (e). Valide tant que ~< 3x bruit.
+  - EDMD : operateur appris sur e avec retard (Takens).
+  - ENR  : vue enrichie (e,h) � identite exacte sur e + fermeture
+    apprise sur h (N_train=20k, graines disjointes de la verite).
+  - detecteur : jugement de commutation empirique � decide du
+    routage SANS connaitre la verite terrain a grand N.

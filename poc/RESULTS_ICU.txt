@@ -1,0 +1,20 @@
+RESULTS_ICU — Chronos health experiments
+Protocol: docs/08_HEALTH_EXPERIMENTS.md
+T=40 N_truth=50000 N_train=20000 truth_seeds=[1000, 1001, 1002, 1003, 1004]
+policies=['P0', 'P_late', 'P_early', 'P_staff']
+
+{'exp': 'E1', 'series': 'ok', 'policy': 'P0', 'topology': 'random', 'beta': 0.0, 'ok_min': 0.562988, 'noise_max': 0.0034489824586390622, 'err_mf_max': 0.001181217627263309, 'err_enr_max': 0.008019015098429949, 'detector_ratio': 1.1255964898213446, 'detector_ok': True}
+{'exp': 'E1', 'series': 'ok', 'policy': 'P0', 'topology': 'random', 'beta': 0.5, 'ok_min': 0.5003, 'noise_max': 0.0034624673283657394, 'err_mf_max': 0.002680188034822173, 'err_enr_max': 0.009281854187457639, 'detector_ratio': 2.061835130970835, 'detector_ok': True}
+{'exp': 'E1', 'series': 'ok', 'policy': 'P0', 'topology': 'random', 'beta': 1.0, 'ok_min': 0.377556, 'noise_max': 0.006049750408074697, 'err_mf_max': 0.040086175953070624, 'err_enr_max': 0.010585105675652184, 'detector_ratio': 11.030476856601394, 'detector_ok': False}
+{'exp': 'E1', 'series': 'ok', 'policy': 'P0', 'topology': 'ring', 'beta': 0.0, 'ok_min': 0.562516, 'noise_max': 0.003307246588931629, 'err_mf_max': 0.00198773317998302, 'err_enr_max': 0.00853042146842986, 'detector_ratio': 0.8672469431056218, 'detector_ok': True}
+{'exp': 'E1', 'series': 'ok', 'policy': 'P0', 'topology': 'ring', 'beta': 0.5, 'ok_min': 0.4996599999999999, 'noise_max': 0.00313743844561133, 'err_mf_max': 0.004182639792023601, 'err_enr_max': 0.009804350709679999, 'detector_ratio': 1.0764864435009838, 'detector_ok': True}
+{'exp': 'E1', 'series': 'ok', 'policy': 'P0', 'topology': 'ring', 'beta': 1.0, 'ok_min': 0.36648, 'noise_max': 0.00422713614637616, 'err_mf_max': 0.1252668601877701, 'err_enr_max': 0.01126860538329122, 'detector_ratio': 35.14253144118691, 'detector_ok': False}
+
+{'exp': 'E2', 'policy': 'P0', 'topology': 'ring', 'beta': 1.0, 'alive_final_micro': 0.704552, 'alive_final_macro': 0.7063152655030487, 'path': 'view_enriched', 'rank_match': True}
+{'exp': 'E2', 'policy': 'P_late', 'topology': 'ring', 'beta': 1.0, 'alive_final_micro': 0.819604, 'alive_final_macro': 0.8204542793949642, 'path': 'view_enriched', 'rank_match': True}
+{'exp': 'E2', 'policy': 'P_early', 'topology': 'ring', 'beta': 1.0, 'alive_final_micro': 0.8958640000000001, 'alive_final_macro': 0.8962188368919112, 'path': 'view_enriched', 'rank_match': True}
+{'exp': 'E2', 'policy': 'P_staff', 'topology': 'ring', 'beta': 1.0, 'alive_final_micro': 0.90464, 'alive_final_macro': 0.9066862898374686, 'path': 'view', 'rank_match': True}
+{'exp': 'E2_summary', 'micro_rank': ['P_staff', 'P_early', 'P_late', 'P0'], 'macro_rank': ['P_staff', 'P_early', 'P_late', 'P0'], 'rank_match': True}
+
+{'exp': 'E4', 'scope': 'global_proxy', 'detector_ok': True, 'ratio': 1.4926706878288512}
+{'exp': 'E4', 'scope': 'subgroup_proxy', 'detector_ok': False, 'ratio': 35.14253144118691}

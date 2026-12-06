@@ -1,0 +1,20 @@
+﻿==============================================================================
+COUTS MESURES � anneau beta=1, T=40 | GPU : NVIDIA GeForce RTX 4070 Laptop GPU
+==============================================================================
+            N |    NumPy CPU |    torch CPU |   torch CUDA |     CUDA $
+------------------------------------------------------------------------------
+    1,000,000 |        1.62s |        0.42s |       0.027s |  0.000008$
+   10,000,000 |       17.27s |        5.39s |       0.479s |  0.000133$
+  100,000,000 |            � |            � |       2.677s |  0.000744$
+
+  chemin vue (rollout 2D)     :     35.3 �s � independant de N (1.67e-09 $)
+
+==============================================================================
+SCENARIO CALIBRATION : S=200 parametres x E=10 graines, N=10^7
+==============================================================================
+  micro GPU  : 200x10 runs x 0.48s =    16.0 min  ->   0.2663 $
+  chemin vue : sondes 0.21s + 200 rollouts =    0.21 s    -> 0.000010 $
+  rapport de cout : x26,402
+
+  NB : chaque reponse du chemin vue est routee par le jugement de
+  commutation (certificat) ; les cas refuses repartent au micro GPU.
