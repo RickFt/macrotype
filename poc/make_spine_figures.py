@@ -7,7 +7,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch
+from matplotlib.ticker import LogFormatterMathtext
 
 POC = Path(__file__).resolve().parent
 FIG = POC / "figures"
@@ -25,7 +25,11 @@ def _save(fig, name: str) -> None:
 def fig_spine_ablation_claim() -> None:
     ab = json.loads((POC / "RESULTS_EXPERT_SOLIDITY.json").read_text(encoding="utf-8"))
     ab = ab["ablation_hard_cell"]
-    labels = ["A0 MF-always\n(uncertified)", "A1 Gate only\n→ materialize", "A2 Gate+enrich\n→ view_enriched"]
+    labels = [
+        r"$A_0$ MF-always" + "\n(uncertified)",
+        r"$A_1$ Gate only" + "\n→ materialize",
+        r"$A_2$ Gate+enrich" + "\n→ view_enriched",
+    ]
     errs = [
         ab["A0_mf_always"]["err"],
         ab["A1_gate_refuse_only"]["err"],
@@ -40,21 +44,18 @@ def fig_spine_ablation_claim() -> None:
     fig, ax = plt.subplots(figsize=(7.2, 4.0))
     bars = ax.bar(labels, errs, color=colors, edgecolor="black", linewidth=0.7)
     ax.set_ylabel("max abs trajectory error")
-    ax.set_title("Spine claim: enrichment causes the cheap accurate path (ring β=1)")
+    ax.set_title(r"Ablation: enrichment enables the cheap accurate path (ring $\beta=1$)")
     for b, e, o in zip(bars, errs, overs):
-        ax.text(b.get_x() + b.get_width() / 2, e + max(errs) * 0.03,
-                f"{e:.4f}\n({o:.1f}× noise)", ha="center", va="bottom", fontsize=9)
+        ax.text(
+            b.get_x() + b.get_width() / 2,
+            e + max(errs) * 0.03,
+            f"{e:.4f}\n({o:.1f}× noise)",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+        )
     ax.set_ylim(0, max(errs) * 1.35)
-    ax.legend(
-        handles=[
-            Patch(facecolor="#e76f51", edgecolor="black", label="uncertified MF"),
-            Patch(facecolor="#457b9d", edgecolor="black", label="materialize (exact O(N))"),
-            Patch(facecolor="#2a9d8f", edgecolor="black", label="authorized cheap view"),
-        ],
-        fontsize=8,
-        loc="upper right",
-        frameon=True,
-    )
+    # No color legend: x-tick labels already name the variants.
     _save(fig, "fig_spine_ablation_claim.png")
 
 
@@ -63,23 +64,37 @@ def fig_spine_gate_paths() -> None:
     cmp = json.loads((POC / "RESULTS_COMPARE_SOTA.json").read_text(encoding="utf-8"))
     cells = {c["label"]: c for c in cmp["A_network"]["cells"]}
     order = ["easy_random_b0", "mid_ring_b05", "hard_ring_b1"]
-    pretty = ["easy random β=0", "mid ring β=0.5", "hard ring β=1"]
+    pretty = [r"easy random $\beta=0$", r"mid ring $\beta=0.5$", r"hard ring $\beta=1$"]
     mt_err = [cells[k]["methods"]["macrotype_gated"]["err"] for k in order]
     mf_err = [cells[k]["methods"]["meanfield_always"]["err"] for k in order]
     paths = [cells[k]["methods"]["macrotype_gated"]["path"] for k in order]
+    path_pretty = {
+        "view": "view",
+        "view_enriched": "view_enriched",
+        "materialize": "materialize",
+    }
     x = np.arange(len(order))
     w = 0.35
-    fig, ax = plt.subplots(figsize=(7.4, 4.0))
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
     ax.bar(x - w / 2, mf_err, w, label="MF always (no gate)", color="#e76f51")
     ax.bar(x + w / 2, mt_err, w, label="Macro-Type gated", color="#2a9d8f")
     ax.set_xticks(x)
     ax.set_xticklabels(pretty)
     ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(LogFormatterMathtext())
     ax.set_ylabel("max abs traj error (log)")
-    ax.set_title("Spine claim: gate stops silent MF failure; enrich when needed")
+    ax.set_title(r"Gate stops silent MF failure; enrich when needed")
+    ymax = max(mt_err) * 2.2
     for i, p in enumerate(paths):
-        ax.text(i + w / 2, mt_err[i] * 1.15, p, ha="center", fontsize=8, fontweight="bold")
-    ax.legend(fontsize=8)
+        ax.text(
+            i + w / 2,
+            min(mt_err[i] * 1.35, ymax),
+            path_pretty.get(p, p),
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
+    ax.legend(fontsize=8, frameon=False, loc="upper left")
     _save(fig, "fig_spine_gate_paths.png")
 
 

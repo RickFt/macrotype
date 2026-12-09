@@ -60,13 +60,13 @@ def fig_noapprox_paths() -> None:
     ax.set_yticklabels(labels)
     ax.set_xlim(0, 1)
     ax.set_xticks([])
-    ax.set_title("No-approx lifts: path taken (never soft uncertified)")
+    ax.set_title("Strict authorization: path taken (no uncertified aggregate)")
     ax.set_xlabel("path taken")
     ax.legend(
         handles=[
             Patch(facecolor="#2a9d8f", edgecolor="black", label="view (authorized)"),
             Patch(facecolor="#e9c46a", edgecolor="black", label="view_enriched"),
-            Patch(facecolor="#e76f51", edgecolor="black", label="materialize (exact)"),
+            Patch(facecolor="#e76f51", edgecolor="black", label="materialize (exact replay)"),
         ],
         fontsize=8,
         loc="lower right",
@@ -79,21 +79,27 @@ def fig_noapprox_duty() -> None:
     d = _load("RESULTS_LIFT_NO_APPROX.json")["duty_cycle"]
     fig, ax = plt.subplots(figsize=(4.8, 4.2))
     sizes = [d["frac_authorized_view"], d["frac_materialize"]]
-    wedges, _ = ax.pie(
+    wedges, texts = ax.pie(
         sizes,
         labels=[f"{sizes[0]*100:.0f}%", f"{sizes[1]*100:.0f}%"],
         colors=["#2a9d8f", "#e76f51"],
         startangle=90,
         wedgeprops=dict(width=0.55, edgecolor="white"),
     )
+    # Legend outside the donut to avoid overlapping center labels.
     ax.legend(
         wedges,
-        ["authorized view", "materialize exact"],
-        loc="center",
+        ["authorized view", "exact replay (materialize)"],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.02),
+        ncol=1,
         fontsize=9,
-        frameon=True,
+        frameon=False,
     )
-    ax.set_title("Duty cycle under no-approx\n(high materialize = honesty)")
+    ax.set_title(
+        "Duty cycle under strict authorization\n"
+        "(materialize share = exact-replay fallback rate)"
+    )
     _save(fig, "fig_noapprox_duty.png")
 
 
@@ -116,26 +122,31 @@ def fig_lift_tau_star() -> None:
             ax.axvspan(t - 0.3, t + 0.3, color="#e76f51", alpha=0.08)
     ax.set_xlabel("τ")
     ax.set_ylabel("rate")
-    ax.set_title("Challenge lift: τ* under FA budget (no soft serve)")
+    ax.set_title(r"$\tau^\star$ under false-accept budget (no uncertified serve)")
     ax.legend(fontsize=8, loc="best")
     ax.set_ylim(-0.02, 1.05)
     _save(fig, "fig_lift_tau_star.png")
 
 
 def fig_lift_probe_ladder() -> None:
+    from matplotlib.ticker import LogFormatterMathtext
+
     lad = _load("RESULTS_CHALLENGE_LIFTS.json")["C2_probe_ladder"]
     fig, ax = plt.subplots(figsize=(6.8, 3.6))
-    for key, style in (("easy_random_b0", ("o-", "#2a9d8f")),
-                       ("hard_ring_b1", ("s-", "#e76f51"))):
+    for key, style, lab in (
+        ("easy_random_b0", ("o-", "#2a9d8f"), r"easy random $\beta=0$"),
+        ("hard_ring_b1", ("s-", "#e76f51"), r"hard ring $\beta=1$"),
+    ):
         levels = lad[key]["levels"]
         ns = [lv["n_probe"] for lv in levels]
         rs = [lv["ratio"] for lv in levels]
-        ax.plot(ns, rs, style[0], color=style[1], label=key)
-    ax.axhline(3.0, color="gray", ls="--", label="τ=3")
+        ax.plot(ns, rs, style[0], color=style[1], label=lab)
+    ax.axhline(3.0, color="gray", ls="--", label=r"$\tau=3$")
     ax.set_xscale("log")
-    ax.set_xlabel("n_probe")
-    ax.set_ylabel("detector ratio r̂")
-    ax.set_title("Probe ladder (C11/C2): authorize only if stable")
+    ax.xaxis.set_major_formatter(LogFormatterMathtext())
+    ax.set_xlabel(r"$n_{\mathrm{probe}}$")
+    ax.set_ylabel(r"detector ratio $\hat{r}$")
+    ax.set_title("Probe ladder: authorize only if panels agree")
     ax.legend(fontsize=8)
     _save(fig, "fig_lift_probe_ladder.png")
 
@@ -145,7 +156,7 @@ def fig_lift_catalog() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.3), sharey=True)
     for ax, key, title in (
         (axes[0], "easy_random_b0", "easy"),
-        (axes[1], "hard_ring_b1", "hard ring β=1"),
+        (axes[1], "hard_ring_b1", r"hard ring $\beta=1$"),
     ):
         rows = cat[key]["catalog"]
         names = [r["name"] for r in rows]
@@ -153,20 +164,20 @@ def fig_lift_catalog() -> None:
         oks = [r["ok"] for r in rows]
         cols = ["#2a9d8f" if o else "#e76f51" for o in oks]
         ax.bar(names, errs, color=cols, edgecolor="black", linewidth=0.5)
-        ax.axhline(3.0, color="gray", ls="--", lw=1, label="τ=3")
+        ax.axhline(3.0, color="gray", ls="--", lw=1, label=r"$\tau=3$")
         ax.set_title(title)
-        ax.set_ylabel("× noise" if ax is axes[0] else "")
+        ax.set_ylabel(r"$\times$ noise" if ax is axes[0] else "")
         chosen = cat[key]["chosen"] or "materialize"
         ax.text(0.5, 0.92, f"chosen: {chosen}", transform=ax.transAxes,
                 ha="center", fontsize=8)
     handles = [
-        Patch(facecolor="#2a9d8f", edgecolor="black", label="ok (r̂ ≤ τ)"),
-        Patch(facecolor="#e76f51", edgecolor="black", label="refuse (r̂ > τ)"),
-        plt.Line2D([0], [0], color="gray", ls="--", label="τ=3"),
+        Patch(facecolor="#2a9d8f", edgecolor="black", label=r"ok ($\hat{r}\leq\tau$)"),
+        Patch(facecolor="#e76f51", edgecolor="black", label=r"refuse ($\hat{r}>\tau$)"),
+        plt.Line2D([0], [0], color="gray", ls="--", label=r"$\tau=3$"),
     ]
     fig.legend(handles=handles, loc="upper center", ncol=3, fontsize=8,
-               bbox_to_anchor=(0.5, 1.08), frameon=True)
-    fig.suptitle("Enrichment catalog (first ok; else materialize)", y=1.14)
+               bbox_to_anchor=(0.5, 1.02), frameon=False)
+    fig.suptitle("Enrichment catalog (first admissible; else materialize)", y=1.08)
     fig.tight_layout()
     _save(fig, "fig_lift_catalog.png")
 

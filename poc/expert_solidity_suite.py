@@ -442,17 +442,22 @@ def make_figs(payload: dict) -> None:
     fig, ax = plt.subplots(figsize=(6.0, 3.8))
     ax.plot(thr, fa, "o-", color="#b85c38", lw=2, label="FA rate")
     ax.fill_between(thr, lo, hi, color="#b85c38", alpha=0.15, label="bootstrap CI95")
-    ax.axvline(3.0, color="#1f4e79", ls="--", label="τ=3 operating")
-    ax.set_xlabel("Detector threshold τ")
+    ax.axvline(3.0, color="#1f4e79", ls="--", label=r"$\tau=3$ operating")
+    ax.set_xlabel(r"Detector threshold $\tau$")
     ax.set_ylabel("False-accept rate")
     ax.set_title("Gate sensitivity with bootstrap CI")
     ax.legend(frameon=False, fontsize=8)
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIG / "fig_gate_fa_ci.png", dpi=160)
+    paper_fig = Path(__file__).resolve().parents[1] / "paper" / "figures"
+    if paper_fig.is_dir():
+        fig.savefig(paper_fig / "fig_gate_fa_ci.png", dpi=160)
     plt.close(fig)
 
     # Iso-question scale
+    from matplotlib.ticker import LogFormatterMathtext
+
     iso = payload["iso_question_scale"]
     Ns = [r["N"] for r in iso["rows"]]
     mt = [r["micro_seconds_mean"] for r in iso["rows"]]
@@ -463,16 +468,32 @@ def make_figs(payload: dict) -> None:
     ax.plot(Ns, vt, "s-", color="#1f4e79", label=f"Macro-Type ({iso['path']})")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("N")
+    ax.yaxis.set_major_formatter(LogFormatterMathtext())
+
+    def _sci_tick(n: float) -> str:
+        exp = int(np.floor(np.log10(n)))
+        coef = n / (10 ** exp)
+        if abs(coef - 1.0) < 1e-9:
+            return rf"$10^{{{exp}}}$"
+        return rf"${coef:g}\times 10^{{{exp}}}$"
+
+    xticks = sorted({float(n) for n in Ns})
+    ax.set_xticks(xticks)
+    ax.set_xticklabels([_sci_tick(n) for n in xticks])
+    ax.set_xlabel(r"$N$")
     ax.set_ylabel("Wall time (s)")
-    ax.set_title("Iso-question cost vs N (ring β=1)")
+    ax.set_title(r"Iso-question cost vs $N$ (ring $\beta=1$)")
     ax.legend(frameon=False)
     ax.grid(True, which="both", alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIG / "fig_iso_question_scale.png", dpi=160)
+    # also refresh paper copy used by the manuscript
+    paper_fig = Path(__file__).resolve().parents[1] / "paper" / "figures"
+    if paper_fig.is_dir():
+        fig.savefig(paper_fig / "fig_iso_question_scale.png", dpi=160)
     plt.close(fig)
 
-    # Rel-f1 sensitivity if available
+    # RelBench rel-f1 sensitivity if available
     rel = payload.get("rel_f1_sensitivity") or {}
     if rel.get("available"):
         alphas = [r["alpha"] for r in rel["alpha_sweep"]]
@@ -481,13 +502,15 @@ def make_figs(payload: dict) -> None:
         fig, ax = plt.subplots(figsize=(5.8, 3.6))
         ax.step(alphas, accept, where="mid", label="accept view", color="#b85c38")
         ax.step(alphas, ok, where="mid", label="decision OK vs service", color="#1f4e79")
-        ax.set_xlabel("Residual threshold α · volatility")
+        ax.set_xlabel(r"Residual threshold $\alpha\cdot$volatility")
         ax.set_ylabel("Indicator")
         ax.set_ylim(-0.05, 1.15)
-        ax.set_title("Rel-f1 dual-gate sensitivity")
+        ax.set_title(r"RelBench rel-f$_1$ dual-gate sensitivity")
         ax.legend(frameon=False, fontsize=8)
         fig.tight_layout()
         fig.savefig(FIG / "fig_relf1_sensitivity.png", dpi=160)
+        if paper_fig.is_dir():
+            fig.savefig(paper_fig / "fig_relf1_sensitivity.png", dpi=160)
         plt.close(fig)
 
 
