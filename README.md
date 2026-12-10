@@ -4,14 +4,14 @@
 
 Methods preprint + reproducible spine.
 
-> Authorize a cheap macro view **only if** a commutation gate passes; otherwise enrich, refuse, or `materialize`. Every answer carries a **path certificate**. Never a soft uncertified number.
+> Authorize a cheap macro view **only if** a commutation gate passes; otherwise enrich, refuse, or `materialize`. Every answer carries a **path certificate**. Never an uncertified approximate aggregate.
 
-**Author:** Ricky Fingoue Tanko · Université de Rouen / Glauco AI · `ricky.fingoue-tanko@univ-rouen.fr`
+**Author:** Ricky Fingoue Tanko · Université de Rouen / Glauco AI · `ricky.fingoue-tanko@univ-rouen.fr` · [ORCID](https://orcid.org/0009-0000-4649-5959)
 
-**Paper:** [`paper/macrotype.pdf`](paper/macrotype.pdf) · source [`paper/macrotype.tex`](paper/macrotype.tex)  
-**Code:** this repository · [github.com/RickFt/macrotype](https://github.com/RickFt/macrotype)
-
-> After arXiv deposit, update [`CITATION.cff`](CITATION.cff) with the arXiv id and set this repo to **public**.
+**Preprint (Zenodo):** https://doi.org/10.5281/zenodo.24996358  
+**Record:** https://zenodo.org/records/24996358  
+**Paper (repo):** [`paper/macrotype.pdf`](paper/macrotype.pdf) · source [`paper/macrotype.tex`](paper/macrotype.tex)  
+**Code:** [github.com/RickFt/macrotype](https://github.com/RickFt/macrotype)
 
 ## Quick start
 
@@ -41,9 +41,14 @@ Not in this release: demo frontend, API server, research journal notes.
 
 ## Cite
 
-Until the arXiv id is assigned, cite the PDF in this repo (see `CITATION.cff`).
+```
+Fingoue Tanko, R. (2026). Macro-Type: Certified Aggregate Rights for Large Typed Populations.
+Zenodo. https://doi.org/10.5281/zenodo.24996358
+```
+
+See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 
 - **Code:** MIT (`LICENSE`)
-- **Manuscript** (text + paper figures): © Ricky Fingoue Tanko — preprint; all rights reserved until a content license is chosen at publication
+- **Manuscript** (text + paper figures): CC BY 4.0 (Zenodo deposit)

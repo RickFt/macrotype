@@ -1,15 +1,16 @@
 cff-version: 1.2.0
 title: "Macro-Type: Certified Aggregate Rights for Large Typed Populations"
-message: "If you use this work, please cite the preprint (update arXiv id after deposit)."
+message: "If you use this work, please cite it using the metadata below."
 type: software
 authors:
   - family-names: "Fingoue Tanko"
     given-names: "Ricky"
     email: "ricky.fingoue-tanko@univ-rouen.fr"
     affiliation: "Université de Rouen / Glauco AI"
+    orcid: "https://orcid.org/0009-0000-4649-5959"
 license: MIT
 repository-code: "https://github.com/RickFt/macrotype"
-url: "https://github.com/RickFt/macrotype"
+url: "https://doi.org/10.5281/zenodo.24996358"
 abstract: >-
   Macro-Type authorizes a cheap macro view only if a commutation gate passes;
   otherwise enrich, refuse, or materialize. Every answer carries a path certificate.
@@ -19,15 +20,19 @@ keywords:
   - certificates
   - typed databases
   - scalable aggregates
-# After arXiv deposit, uncomment and fill:
-# identifiers:
-#   - type: arxiv
-#     value: "YYYY.NNNNN"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24996358"
+    description: Zenodo preprint deposit
 preferred-citation:
   type: article
   title: "Macro-Type: Certified Aggregate Rights for Large Typed Populations"
   authors:
     - family-names: "Fingoue Tanko"
       given-names: "Ricky"
+      orcid: "https://orcid.org/0009-0000-4649-5959"
   year: 2026
-  # doi: "10.48550/arXiv.YYYY.NNNNN"
+  month: 12
+  doi: "10.5281/zenodo.24996358"
+  url: "https://doi.org/10.5281/zenodo.24996358"
+  publisher: "Zenodo"
